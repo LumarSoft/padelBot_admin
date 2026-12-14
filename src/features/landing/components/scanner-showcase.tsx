@@ -886,7 +886,7 @@ export function ScannerShowcase() {
             ))}
           </div>
           <p className="text-fog/80 reveal font-mono text-xs tracking-wide">
-            Con Bandeja y Smash, la mercadería que entra también se carga escaneándola y
+            En todos los planes, la mercadería que entra también se carga escaneándola y
             cada venta descuenta el stock.
           </p>
         </div>

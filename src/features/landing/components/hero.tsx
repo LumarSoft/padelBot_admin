@@ -33,7 +33,7 @@ export function Hero() {
 
           <div className="flex w-full flex-col items-stretch gap-4 sm:w-auto sm:flex-row sm:items-center sm:gap-6">
             <LandingButton href="/register" className="py-4 text-base">
-              Probar 15 días gratis
+              Probar 14 días gratis
               <ArrowRight className="size-4.5" />
             </LandingButton>
             <a
@@ -48,7 +48,7 @@ export function Hero() {
           </div>
 
           <p className="text-fog/80 text-sm">
-            Sin tarjeta. Lo dejamos andando en 15 minutos.
+            Sin cargo de alta ni permanencia mínima. Lo dejamos andando en 15 minutos.
           </p>
         </div>
       </Container>

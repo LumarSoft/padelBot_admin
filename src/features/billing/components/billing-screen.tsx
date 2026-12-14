@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { WhatsAppLink } from "@/components/ui/whatsapp-link";
 import { cn } from "@/lib/utils";
 import { lumarsoftWhatsApp } from "@/lib/contact";
+import { formatPrice } from "@/lib/format";
 import { formatCount, monthName } from "@/features/plan/lib/format";
 import { useBilling } from "@/features/billing/hooks/use-billing";
 import { usePlan } from "@/features/plan/hooks/use-plan";
@@ -55,7 +56,7 @@ export function BillingScreen() {
           <div>
             <p className="text-sm font-medium">¿Necesitás ayuda?</p>
             <p className="text-muted-foreground text-xs">
-              Con tu plan o tus créditos: escribinos y lo resolvemos.
+              Con tu plan o tu suscripción: escribinos y lo resolvemos.
             </p>
           </div>
           <WhatsAppLink href={lumarsoftWhatsApp("help")}>WhatsApp</WhatsAppLink>
@@ -89,6 +90,14 @@ function SubscriptionCard({ data }: { data: BillingOverview }) {
             {STATUS_LABEL[subscription.status]}
           </Badge>
         </div>
+        {data.plan.priceUsd !== null && data.plan.priceArsCents !== null && (
+          <p className="text-sm">
+            USD {formatCount(data.plan.priceUsd)} por mes por sede{" "}
+            <span className="text-muted-foreground">
+              (equivale a {formatPrice(data.plan.priceArsCents)}) · sin permanencia mínima
+            </span>
+          </p>
+        )}
         {when && <p className="text-muted-foreground text-sm">{when}</p>}
         <a
           href={lumarsoftWhatsApp("upgrade")}
@@ -117,7 +126,9 @@ function CreditsCard({ data }: { data: BillingOverview }) {
       <CardContent className="flex h-full flex-col gap-4">
         <div className="flex items-center gap-2">
           <Sparkles className="text-brand size-4" />
-          <h2 className="text-sm font-medium">Créditos de IA de {monthName(credits.month)}</h2>
+          <h2 className="text-sm font-medium">
+            {total === null ? "Mensajes del bot" : "Créditos de IA"} de {monthName(credits.month)}
+          </h2>
         </div>
         <div className="flex flex-col gap-2">
           <p className="font-heading text-2xl font-semibold tabular-nums">
@@ -138,8 +149,9 @@ function CreditsCard({ data }: { data: BillingOverview }) {
             </div>
           )}
           <p className="text-muted-foreground text-xs text-pretty">
-            Cada mensaje que el bot manda por WhatsApp usa un crédito. Se renuevan el 1° de cada mes; si
-            se terminan antes, el bot se pausa hasta que cambies de plan.
+            {total === null
+              ? "Cada mensaje que el bot manda por WhatsApp. Ningún plan tiene tope de mensajes: el bot atiende todo el mes."
+              : "Cada mensaje que el bot manda por WhatsApp usa un crédito. Se renuevan el 1° de cada mes; si se terminan antes, el bot se pausa hasta que cambies de plan."}
           </p>
         </div>
         {plan && level && (

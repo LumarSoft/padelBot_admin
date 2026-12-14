@@ -44,7 +44,7 @@ export function ProvisionDialog({
   const [email, setEmail] = useState(lead.email);
   const [password, setPassword] = useState(suggestPassword);
   // What they picked on the landing, unless we agreed on another one on the call.
-  const [plan, setPlan] = useState<PlanKey>(lead.plan ?? "saque");
+  const [plan, setPlan] = useState<PlanKey>(lead.plan ?? "basico");
   const provision = useProvisionLead();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>): void {

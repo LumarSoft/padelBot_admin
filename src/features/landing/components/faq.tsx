@@ -31,8 +31,8 @@ const FAQS = [
     a: "No. Pagás el plan por mes y listo. Las señas van directo a tu MercadoPago: nunca pasan por nosotros.",
   },
   {
-    q: "¿Qué pasa cuando terminan los 15 días gratis?",
-    a: "Te avisamos antes de que termine. Si seguís, elegís el plan que te quede mejor; si no, no pagás nada, porque para empezar no te pedimos tarjeta.",
+    q: "¿Qué pasa cuando terminan los 14 días gratis?",
+    a: "Te avisamos antes de que termine. Si seguís, pagás el abono mensual del plan que corresponde a tus canchas: Básico (1 a 2), Intermedio (3 a 4) o Full (5 o más), todos con las mismas funciones. Si no, no pagás nada: no hay cargo de alta ni permanencia mínima.",
   },
   {
     q: "¿Cuánto tarda la puesta en marcha?",

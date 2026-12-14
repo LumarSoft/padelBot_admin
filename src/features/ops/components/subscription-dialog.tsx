@@ -43,7 +43,7 @@ export function SubscriptionDialog({
     club.subscription.subscriptionStatus,
   );
   const [months, setMonths] = useState(1);
-  const [days, setDays] = useState(15);
+  const [days, setDays] = useState(14);
   const [plan, setPlan] = useState<PlanKey | null>(
     isPlanKey(club.subscription.plan) ? club.subscription.plan : null,
   );
@@ -115,9 +115,9 @@ export function SubscriptionDialog({
               <span>
                 Conserva todas las funciones
                 <span className="text-muted-foreground block text-xs">
-                  Cliente de antes de los planes: confirmación de fijos, stock,
-                  lista de espera, cobro dividido y aumentos programados aunque
-                  su plan no los incluya. Sacalo cuando acuerden el plan.
+                  Hoy los tres planes incluyen todas las funciones (oferta del
+                  plan de negocios); esta marca solo cuenta si un plan dejara de
+                  incluir alguna.
                 </span>
               </span>
             </label>

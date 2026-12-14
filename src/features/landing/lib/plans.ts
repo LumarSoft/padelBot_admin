@@ -1,12 +1,13 @@
 /**
- * GTP's commercial plans, as the landing sells them. Billing is manual for now, so this is
- * the one place the prices live on the front. The API enforces each plan's limits (courts,
- * users, AI credits) and modules in `api/src/plans/lib/plans.ts`, and reads the price the
- * club pays (`priceCents`) for the ops console MRR from `PLAN_PRICE_<KEY>_CENTS` — keep all
- * three in step when a plan changes.
+ * GTP's commercial offer, exactly as the business plan defines it (the root of the project):
+ * a monthly fee per venue, tiered ONLY by the number of courts, with the same functions in every
+ * plan — Básico USD 99 (1 to 2 courts), Intermedio USD 189 (3 to 4), Full USD 279 (5 or more) —,
+ * a 14-day free trial, no sign-up fee and no minimum term. The API holds the same catalog in
+ * `api/src/plans/lib/plans.ts` (court limits, prices for the ops MRR): keep both in step with
+ * the business plan.
  *
- * Every plan is paid, and every plan starts with the same 15-day free trial (`TRIAL_DAYS` in the API).
- * During the launch the cards show the regular price struck through next to the launch price.
+ * The landing shows each fee in dollars and its peso equivalent at the business plan's
+ * exchange rate (ARS 1.520 per USD, dólar oficial BNA of 6 Aug 2026).
  */
 
 import type { PlanKey } from "@/lib/plans";
@@ -16,67 +17,95 @@ export type { PlanKey };
 export interface Plan {
   key: PlanKey;
   name: string;
-  /** Monthly price the club pays, in ARS cents like every other amount in the app. */
-  priceCents: number;
-  /** Regular monthly price, struck through while the launch discount runs. */
-  regularPriceCents: number;
-  recommended?: boolean;
-  /** Court limit; null = no limit. */
-  courts: number | null;
-  /** AI credits included per month: one per message the bot sends (Meta bills each one). */
-  aiCredits: number;
-  /** Staff users (panel + app); null = no limit. */
-  users: number | null;
-  /** Name of the plan this one builds on ("Todo lo de X, más"); null for the entry plan. */
-  includesFrom: string | null;
-  /** The few lines the card shows; everything else lives in the comparison table. */
-  highlights: string[];
+  /** Monthly fee per venue, in US dollars. */
+  priceUsd: number;
+  /** The same fee in pesos (cents, like every amount in the app) at `USD_ARS_RATE`. */
+  priceArsCents: number;
+  /** The venues the plan is for, by number of courts. */
+  courtsLabel: string;
 }
 
-export const TRIAL_LABEL = "15 días gratis";
+/** Days of the free trial (business plan: 14). */
+export const TRIAL_DAYS = 14;
+
+export const TRIAL_LABEL = `${TRIAL_DAYS} días gratis`;
+
+/** The business plan's exchange rate: ARS per USD (dólar oficial BNA, 6 Aug 2026). */
+export const USD_ARS_RATE = 1_520;
+
+/** When and where that rate comes from, for the note under the prices. */
+export const USD_ARS_RATE_SOURCE = "dólar oficial BNA del 6 de agosto de 2026";
+
+function plan(
+  key: PlanKey,
+  name: string,
+  priceUsd: number,
+  courtsLabel: string,
+): Plan {
+  return {
+    key,
+    name,
+    priceUsd,
+    priceArsCents: priceUsd * USD_ARS_RATE * 100,
+    courtsLabel,
+  };
+}
 
 export const PLANS: Plan[] = [
+  plan("basico", "Básico", 99, "1 a 2 canchas"),
+  plan("intermedio", "Intermedio", 189, "3 a 4 canchas"),
+  plan("full", "Full", 279, "5 o más canchas"),
+];
+
+/** The commercial conditions every plan shares (business plan). */
+export const CONDITIONS = [
+  `${TRIAL_LABEL}`,
+  "Sin cargo de alta",
+  "Sin permanencia mínima",
+  "0% de comisión por reserva",
+];
+
+export interface FeatureGroup {
+  title: string;
+  items: string[];
+}
+
+/** What every plan includes: the same functions in all three, so one list instead of a table. */
+export const INCLUDED: FeatureGroup[] = [
   {
-    key: "saque",
-    name: "Saque",
-    priceCents: 4_999_900,
-    regularPriceCents: 9_999_900,
-    courts: 2,
-    aiCredits: 1_000,
-    users: 2,
-    includesFrom: null,
-    highlights: [
-      "Bot de WhatsApp con IA, 24/7",
-      "Seña por MercadoPago, conciliada sola",
-      "App para tu equipo (iPhone y Android)",
+    title: "El bot de WhatsApp",
+    items: [
+      "Atiende 24/7 con el número del club",
+      "Entiende audios y lee comprobantes",
+      "Responde lo de tu club: servicios, reglas, cómo llegar",
+      "Recordatorio antes de cada turno",
+      "Confirmación de turnos fijos",
+      "Lista de espera con reoferta automática",
     ],
   },
   {
-    key: "bandeja",
-    name: "Bandeja",
-    priceCents: 7_999_900,
-    regularPriceCents: 15_999_900,
-    recommended: true,
-    courts: 4,
-    aiCredits: 2_000,
-    users: 5,
-    includesFrom: "Saque",
-    highlights: [
-      "Confirmación de fijos por WhatsApp",
+    title: "Cobros",
+    items: [
+      "Seña por transferencia, conciliada sola con MercadoPago",
+      "La seña se acredita en la cuenta del predio",
+      "Seña, pago total o sin seña: vos elegís",
+      "Cobro dividido entre jugadores",
+    ],
+  },
+  {
+    title: "Panel y app",
+    items: [
+      "Agenda única en vivo, reservas y turnos fijos",
+      "Precios por día y franja horaria, y aumentos programados",
+      "Jugadores con historial y ausencias",
+      "Reportes de ocupación e ingresos",
       "Kiosco con control de stock",
-      "Lista de espera automática",
+      "App para el equipo (iPhone y Android)",
     ],
   },
   {
-    key: "smash",
-    name: "Smash",
-    priceCents: 12_999_900,
-    regularPriceCents: 25_999_900,
-    courts: null,
-    aiCredits: 3_000,
-    users: null,
-    includesFrom: "Bandeja",
-    highlights: ["Soporte prioritario por WhatsApp", "Cargamos tus fijos y jugadores"],
+    title: "Acompañamiento",
+    items: ["Puesta en marcha con nosotros", "Soporte por WhatsApp"],
   },
 ];
 
@@ -85,80 +114,4 @@ const count = new Intl.NumberFormat("es-AR");
 /** 8000 → "8.000". */
 export function formatCount(value: number): string {
   return count.format(value);
-}
-
-/** The largest monthly AI allowance, which the credit bars are drawn against. */
-export const MAX_AI_CREDITS = Math.max(...PLANS.map((plan) => plan.aiCredits));
-
-/** true/false = included or not; a string = the plan's own value (a limit, "0%", …). */
-export type PlanCell = boolean | string;
-
-/** One comparison cell per plan, in PLANS order. */
-function perPlan(pick: (plan: Plan) => PlanCell): [PlanCell, PlanCell, PlanCell] {
-  const [saque, bandeja, smash] = PLANS;
-  return [pick(saque), pick(bandeja), pick(smash)];
-}
-
-const limitCell = (limit: number | null) => (limit === null ? "Sin límite" : `Hasta ${limit}`);
-
-export interface ComparisonGroup {
-  title: string;
-  /** Each row's cells follow the order of PLANS. */
-  rows: { feature: string; cells: [PlanCell, PlanCell, PlanCell] }[];
-}
-
-export const COMPARISON: ComparisonGroup[] = [
-  {
-    title: "El bot de WhatsApp",
-    rows: [
-      { feature: "Atiende 24/7 con tu número de siempre", cells: [true, true, true] },
-      { feature: "Entiende audios y lee comprobantes", cells: [true, true, true] },
-      { feature: "Créditos de IA por mes", cells: perPlan((plan) => formatCount(plan.aiCredits)) },
-      { feature: "Responde lo de tu club: servicios, reglas, cómo llegar", cells: [true, true, true] },
-      { feature: "Recordatorio antes de cada turno", cells: [true, true, true] },
-      { feature: "Confirmación de turnos fijos", cells: [false, true, true] },
-      { feature: "Lista de espera", cells: [false, true, true] },
-    ],
-  },
-  {
-    title: "Cobros",
-    rows: [
-      { feature: "Seña por MercadoPago, conciliada sola", cells: [true, true, true] },
-      { feature: "Seña, pago total o sin seña: vos elegís", cells: [true, true, true] },
-      { feature: "Comisión por reserva", cells: ["0%", "0%", "0%"] },
-      { feature: "Cobro dividido entre jugadores", cells: [false, true, true] },
-    ],
-  },
-  {
-    title: "Panel y app",
-    rows: [
-      { feature: "Canchas", cells: perPlan((plan) => limitCell(plan.courts)) },
-      { feature: "Agenda en vivo, reservas y turnos fijos", cells: [true, true, true] },
-      { feature: "Precios por día y franja horaria", cells: [true, true, true] },
-      { feature: "Jugadores con historial y ausencias", cells: [true, true, true] },
-      { feature: "Reportes de recaudación", cells: [true, true, true] },
-      { feature: "App para tu equipo (iPhone y Android)", cells: [true, true, true] },
-      { feature: "Usuarios del equipo", cells: perPlan((plan) => plan.users?.toString() ?? "Sin límite") },
-      { feature: "Kiosco con control de stock", cells: [false, true, true] },
-      { feature: "Aumentos de precio programados", cells: [false, true, true] },
-    ],
-  },
-  {
-    title: "Acompañamiento",
-    rows: [
-      { feature: "Puesta en marcha con nosotros", cells: [true, true, true] },
-      { feature: "Soporte por WhatsApp", cells: [true, true, "Prioritario"] },
-      { feature: "Carga inicial de fijos y jugadores", cells: [false, false, true] },
-    ],
-  },
-];
-
-/** Launch discount as a whole percentage ("50% OFF"), derived so the label never lies. */
-export function discountPercent(plan: Plan): number {
-  return Math.round((1 - plan.priceCents / plan.regularPriceCents) * 100);
-}
-
-/** Monthly price spread over 30 days, rounded UP to the next $100 ("menos de $X por día"). */
-export function dailyCeilingCents(priceCents: number): number {
-  return Math.ceil(priceCents / 30 / 10_000) * 10_000;
 }

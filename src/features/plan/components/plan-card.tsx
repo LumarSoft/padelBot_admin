@@ -8,7 +8,7 @@ import { usePlan } from "@/features/plan/hooks/use-plan";
 import { formatCount, monthName } from "@/features/plan/lib/format";
 import type { PlanFeature, PlanUsage } from "@/types/api/clubs";
 
-/** The landing's names for the modules not every plan includes, in its order. */
+/** The landing's names for the modules the API can gate; every plan of the offer includes them. */
 const FEATURES: { key: PlanFeature; label: string }[] = [
   { key: "fixedConfirmation", label: "Confirmación de fijos por WhatsApp" },
   { key: "waitlist", label: "Lista de espera" },
@@ -18,9 +18,9 @@ const FEATURES: { key: PlanFeature; label: string }[] = [
 ];
 
 /**
- * "Tu plan": what it includes and how much of it is used — the same three numbers the landing
- * sells (courts, users, AI credits). Nothing here blocks anything; the limits explain
- * themselves where they apply.
+ * "Tu plan": what it includes and how much of it is used. The business plan's offer tiers the
+ * plans only by courts, so courts is the one limit; users and the bot's messages are counted
+ * without a cap, and every module is included. Nothing here blocks anything.
  */
 export function PlanCard() {
   const { data } = usePlan();
@@ -46,9 +46,17 @@ export function PlanCard() {
         <Meter label="Canchas" usage={data.courts} />
         <Meter label="Usuarios activos" usage={data.users} />
         <Meter
-          label={`Créditos de IA de ${monthName(data.aiCredits.month)}`}
+          label={
+            data.aiCredits.limit === null
+              ? `Mensajes del bot de ${monthName(data.aiCredits.month)}`
+              : `Créditos de IA de ${monthName(data.aiCredits.month)}`
+          }
           usage={data.aiCredits}
-          hint="Cada mensaje que el bot manda por WhatsApp usa un crédito. Los del plan se renuevan el 1° de cada mes."
+          hint={
+            data.aiCredits.limit === null
+              ? "Cada mensaje que el bot manda por WhatsApp. Ningún plan tiene tope de mensajes."
+              : "Cada mensaje que el bot manda por WhatsApp usa un crédito. Los del plan se renuevan el 1° de cada mes."
+          }
         />
       </div>
 
