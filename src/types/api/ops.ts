@@ -94,7 +94,7 @@ export interface ProvisionLeadPayload {
   clubName?: string;
   email?: string;
   ownerName?: string;
-  /** Defaults API-side to the lead's plan, then to Saque. */
+  /** Defaults API-side to the lead's plan, then to Básico. */
   plan?: PlanKey;
 }
 

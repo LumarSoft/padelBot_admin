@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { OPS_SESSION_COOKIE_NAME, SESSION_COOKIE_NAME } from "@/lib/env";
+import { opsNextPath } from "@/features/ops/lib/next-path";
 
 /**
  * Next.js 16 "Proxy" (formerly Middleware). Optimistic auth only: it just
@@ -48,10 +49,15 @@ export function proxy(request: NextRequest): NextResponse {
     const isOpsLogin = pathname === "/ops/login";
 
     if (hasOpsSession && isOpsLogin) {
-      return NextResponse.redirect(new URL("/ops", request.url));
+      return NextResponse.redirect(
+        new URL(opsNextPath(searchParams.get("next")), request.url),
+      );
     }
     if (!hasOpsSession && !isOpsLogin) {
-      return NextResponse.redirect(new URL("/ops/login", request.url));
+      // Keep the page that was asked for, so the login lands there and not on Leads.
+      const login = new URL("/ops/login", request.url);
+      if (pathname !== "/ops") login.searchParams.set("next", pathname);
+      return NextResponse.redirect(login);
     }
     return NextResponse.next();
   }

@@ -36,14 +36,15 @@ function errorMessage(error: unknown, fallback: string): string {
 
 // ── Auth ─────────────────────────────────────────────────────────────────────
 
-export function useOpsLogin() {
+/** `next`: the console page to open after signing in (`opsNextPath`); Leads by default. */
+export function useOpsLogin(next = "/ops") {
   const router = useRouter();
   return useMutation({
     mutationFn: ({ email, password }: { email: string; password: string }) =>
       opsService.login(email, password),
     onSuccess: ({ admin }) => {
       toast.success(`Hola, ${admin.name}`);
-      router.replace("/ops");
+      router.replace(next);
     },
     onError: (error) =>
       toast.error(errorMessage(error, "No pudimos iniciar sesión.")),

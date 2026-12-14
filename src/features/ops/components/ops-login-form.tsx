@@ -16,13 +16,22 @@ const loginSchema = z.object({
 
 type FieldErrors = Partial<Record<"email" | "password", string>>;
 
-/** `failed` comes from `/ops/login?error=login` — see `LoginForm`. */
-export function OpsLoginForm({ failed = false }: { failed?: boolean }) {
+/**
+ * `failed` comes from `/ops/login?error=login` — see `LoginForm`. `next` is the console page
+ * to open once signed in (already checked by `opsNextPath`).
+ */
+export function OpsLoginForm({
+  failed = false,
+  next = "/ops",
+}: {
+  failed?: boolean;
+  next?: string;
+}) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [showFailed, setShowFailed] = useState(failed);
-  const login = useOpsLogin();
+  const login = useOpsLogin(next);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>): void {
     event.preventDefault();

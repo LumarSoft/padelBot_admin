@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { StatTile } from "@/features/ops/components/stat-tile";
 import { cn } from "@/lib/utils";
-import modeloBase from "@/features/plan-financiero/data/modelo-financiero.json";
+import modeloCompleto from "@/features/plan-financiero/data/modelo-financiero.json";
+import modeloSeminario from "@/features/plan-financiero/data/modelo-seminario.json";
 import type { ModeloFinanciero, Periodo, PlanKey } from "@/features/plan-financiero/lib/types";
 import { PLANES, RUBROS } from "@/features/plan-financiero/lib/types";
 import {
@@ -32,7 +33,17 @@ import { ImportError, modeloDesdeArchivo } from "@/features/plan-financiero/lib/
 import { Donut, HBars, Legend, TimeChart, Waterfall } from "@/features/plan-financiero/components/charts";
 import { AnnualMatrix } from "@/features/plan-financiero/components/annual-matrix";
 
-const BASE = modeloBase as ModeloFinanciero;
+/** The full model (five scenarios), also the template a loaded workbook is read against. */
+const COMPLETO = modeloCompleto as ModeloFinanciero;
+/** The spreadsheet handed to the Seminario: base scenario, VAN USD 27.984, TIR 111,6 %. */
+const SEMINARIO = modeloSeminario as ModeloFinanciero;
+
+type Fuente = "seminario" | "completo" | "archivo";
+
+const MODELOS: { key: Exclude<Fuente, "archivo">; label: string; modelo: ModeloFinanciero }[] = [
+  { key: "seminario", label: "Planilla del Seminario", modelo: SEMINARIO },
+  { key: "completo", label: "Modelo completo (TFI)", modelo: COMPLETO },
+];
 
 export const PLAN_COLOR: Record<PlanKey, string> = {
   basico: "var(--viz-1)",
@@ -61,15 +72,17 @@ const PERIODOS: { key: Periodo; label: string }[] = [
 /**
  * «Plan financiero»: the business plan's point 8 as a BI board. One row of slicers scopes
  * every tile and chart below it (scenario, period, plan, discount rate); clicking a
- * scenario bar, a plan slice or a month filters the board too. The data is the model
- * workbook's «Datos_BI» sheet — bundled, or loaded again from the .xlsx with one button.
+ * scenario bar, a plan slice or a month filters the board too. The data is a model
+ * workbook's «Datos_BI» sheet: the Seminario spreadsheet by default, the full model (five
+ * scenarios, for the TFI) one click away, or any workbook loaded again from the .xlsx.
  */
 export function PlanScreen() {
-  const [modelo, setModelo] = useState<ModeloFinanciero>(BASE);
+  const [modelo, setModelo] = useState<ModeloFinanciero>(SEMINARIO);
+  const [fuente, setFuente] = useState<Fuente>("seminario");
   const [escenarioId, setEscenarioId] = useState("base");
   const [periodo, setPeriodo] = useState<Periodo>("todo");
   const [plan, setPlan] = useState<PlanKey | "todos">("todos");
-  const [tasa, setTasa] = useState(BASE.tasaCorte);
+  const [tasa, setTasa] = useState(SEMINARIO.tasaCorte);
   const [loading, setLoading] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -90,13 +103,18 @@ export function PlanScreen() {
   const coincideExcel =
     vanExcel != null && Math.abs(tasa - modelo.tasaCorte) < 1e-9 && Math.abs(kpi.van - vanExcel) < 1;
 
+  function usar(next: ModeloFinanciero, nextFuente: Fuente) {
+    setModelo(next);
+    setFuente(nextFuente);
+    setTasa(next.tasaCorte);
+    if (!next.escenarios.some((e) => e.id === escenarioId)) setEscenarioId(next.escenarios[0].id);
+  }
+
   async function importar(file: File) {
     setLoading(true);
     try {
-      const next = await modeloDesdeArchivo(file, BASE);
-      setModelo(next);
-      setTasa(next.tasaCorte);
-      if (!next.escenarios.some((e) => e.id === escenarioId)) setEscenarioId(next.escenarios[0].id);
+      const next = await modeloDesdeArchivo(file, COMPLETO);
+      usar(next, "archivo");
       toast.success(`Modelo cargado: ${next.escenarios.length} escenarios de ${file.name}`);
     } catch (error) {
       toast.error(error instanceof ImportError ? error.message : "No pudimos leer el archivo.");
@@ -113,10 +131,20 @@ export function PlanScreen() {
         description="El punto 8 del plan de negocios como tablero: escenarios, flujo de fondos, cartera contra las metas de penetración y evaluación de la inversión."
         actions={
           <>
-            {modelo !== BASE && (
-              <Button variant="ghost" size="sm" onClick={() => setModelo(BASE)}>
-                <RotateCcw className="size-4" /> Modelo original
+            {fuente === "archivo" ? (
+              <Button variant="ghost" size="sm" onClick={() => usar(SEMINARIO, "seminario")}>
+                <RotateCcw className="size-4" /> Planilla del Seminario
               </Button>
+            ) : (
+              <Slicer
+                label="Modelo"
+                options={MODELOS.map(({ key, label }) => ({ key, label }))}
+                value={fuente}
+                onChange={(key) => {
+                  const elegido = MODELOS.find((m) => m.key === key);
+                  if (elegido) usar(elegido.modelo, elegido.key);
+                }}
+              />
             )}
             <Button variant="outline" size="sm" disabled={loading} onClick={() => fileRef.current?.click()}>
               <FileSpreadsheet className="size-4" />

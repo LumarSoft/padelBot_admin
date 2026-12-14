@@ -7,8 +7,9 @@ import { useFeature } from "@/features/plan/hooks/use-plan";
 import type { PlanFeature } from "@/types/api/clubs";
 
 /**
- * "Viene con el plan Bandeja": shown where a module the club's plan doesn't include would be
- * turned on. Renders nothing when the plan includes it (or while it loads).
+ * "Viene con el plan …": shown where a module the club's plan doesn't include would be turned
+ * on. Every plan of the business offer includes every module, so today it renders nothing; it
+ * stays for a plan that would lack one (and renders nothing while the plan loads).
  */
 export function PlanUpsell({
   feature,
