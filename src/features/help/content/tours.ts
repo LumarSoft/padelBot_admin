@@ -430,6 +430,49 @@ export const TOURS = {
       },
     ],
   },
+  "reporte-fijos": {
+    route: "/panel/reportes",
+    steps: [
+      {
+        target: "reportes-fijos",
+        text: "Azul: lo jugó el fijo. Verde: lo liberó y se vendió de nuevo. Naranja: quedó vacío.",
+      },
+    ],
+  },
+  auditoria: {
+    route: "/panel/auditoria?tab=actividad",
+    steps: [
+      {
+        target: "auditoria-filtros",
+        text: "Elegí qué buscás: reservas, turnos fijos, quién lo hizo o el nombre del jugador.",
+      },
+      {
+        target: "auditoria-lista",
+        text: "Tocá un movimiento y se abre qué cambió, con el valor original al lado del nuevo.",
+        missing: "No hay movimientos con esos filtros. Elegí otro período arriba a la derecha.",
+      },
+      {
+        target: "auditoria-solapas",
+        text: "En «Sesiones» ves quién entró y salió. En «Reporte», el resumen del período.",
+      },
+    ],
+  },
+  "ver-historial": {
+    route: "/panel/agenda",
+    steps: [
+      {
+        target: "agenda-reservado",
+        text: "Tocá el turno que querés revisar.",
+        waitFor: "agenda-reservado",
+        missing: "No hay turnos reservados en este día. Pasá a otro día con la flecha ›.",
+      },
+      {
+        target: "ver-historial",
+        text: "Tocá «Historial»: aparece todo lo que pasó con esa reserva, desde que se creó.",
+        waitFor: "ver-historial",
+      },
+    ],
+  },
   "armar-pena": {
     route: "/panel/penas",
     steps: [

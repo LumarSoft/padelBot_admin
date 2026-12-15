@@ -689,6 +689,42 @@ export const HELP_ENTRIES = [
     tour: "reportes",
   },
   {
+    id: "reporte-fijos",
+    audience: "owner",
+    question: "¿Qué pasa con los turnos que liberan los fijos?",
+    answer: [
+      "En Reportes, «Turnos fijos y recupero» muestra cuántas fechas liberaron y cuántas se vendieron de nuevo.",
+      "«Por la lista de espera» son las que tomó un jugador al que el bot le había ofrecido ese turno.",
+      "Abajo ves qué fijo libera más y cuánta plata quedó sin vender.",
+    ],
+    keywords: ["fijos", "recupero", "lista de espera", "liberados", "liberan", "cancelan", "perdi", "reporte"],
+    tour: "reporte-fijos",
+  },
+  {
+    id: "auditoria",
+    audience: "owner",
+    question: "¿Cómo sé quién hizo un cambio?",
+    answer: [
+      "Entrá en Auditoría: ves cada movimiento con la persona, la fecha y la hora.",
+      "Tocá uno y se abre qué cambió, con el valor original al lado del nuevo.",
+      "También figura lo que hizo el bot y lo que se confirmó solo.",
+    ],
+    keywords: ["auditoria", "quien", "cambio", "modifico", "borro", "cancelo", "registro", "movimientos", "control", "sesion"],
+    tour: "auditoria",
+  },
+  {
+    id: "historial-reserva",
+    audience: "owner",
+    question: "¿Cómo veo qué pasó con una reserva?",
+    answer: [
+      "En la Agenda, tocá el turno y después «Historial».",
+      "Ves la reserva desde que se creó: la seña, los cambios de horario, los cobros y las ausencias.",
+      "Los turnos fijos tienen el suyo en Configuración → Turnos fijos.",
+    ],
+    keywords: ["historial", "que paso", "reclamo", "discute", "original", "antes", "reserva", "trazabilidad"],
+    tour: "ver-historial",
+  },
+  {
     id: "reglas-casa",
     audience: "owner",
     question: "¿Cómo les dejo instrucciones a mis empleados?",

@@ -26,6 +26,20 @@ export interface NewsEntry {
 
 export const NEWS: NewsEntry[] = [
   {
+    id: "auditoria",
+    date: "2026-12-15",
+    title: "Auditoría: quién hizo cada cambio",
+    line: "Cada reserva tiene su «Historial», y en Auditoría ves todo lo que se hizo en el club, con el valor que había antes.",
+    action: { label: "Mostrame", tour: "auditoria" },
+  },
+  {
+    id: "reporte-fijos",
+    date: "2026-12-15",
+    title: "Reporte de turnos fijos y recupero",
+    line: "Cuántas fechas liberaron los fijos, cuántas se vendieron de nuevo y cuánto quedó sin vender.",
+    action: { label: "Mostrame", tour: "reporte-fijos" },
+  },
+  {
     id: "torneos-penas",
     date: "2026-10-15",
     title: "Torneos y peñas",
