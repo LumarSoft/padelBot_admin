@@ -2,6 +2,7 @@
  * Centralized React Query keys. Reference these constants everywhere instead of
  * inlining string arrays, so cache invalidation stays consistent.
  */
+import type { AuditFilters } from "@/types/api/audit";
 import type { SlotFilters } from "@/types/api/turnos";
 import type { BookingFilters } from "@/types/api/bookings";
 import type { CompetitionFilters } from "@/types/api/competitions";
@@ -51,6 +52,13 @@ export const queryKeys = {
     overview: ["stats", "overview"] as const,
     occupancy: (weeks: number) => ["stats", "occupancy", weeks] as const,
     revenue: (from: string, to: string) => ["stats", "revenue", from, to] as const,
+    fixedSlots: (from: string, to: string) => ["stats", "fixed-slots", from, to] as const,
+  },
+  audit: {
+    all: ["audit"] as const,
+    list: (filters: AuditFilters) => ["audit", "list", filters] as const,
+    timeline: (entity: string, id: string) => ["audit", "timeline", entity, id] as const,
+    summary: (from: string, to: string) => ["audit", "summary", from, to] as const,
   },
   payments: {
     health: ["payments", "health"] as const,

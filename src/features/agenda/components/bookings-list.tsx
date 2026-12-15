@@ -24,6 +24,7 @@ import {
 import { formatDay, formatTimeRange, formatPrice } from "@/lib/format";
 import { useCourts } from "@/features/turnos/hooks/use-courts";
 import { useBookings, useCancelBooking, useMarkNoShow } from "@/features/reservas/hooks/use-bookings";
+import { HistoryButton } from "@/features/auditoria/components/history-dialog";
 import { AddProductsDialog } from "@/features/productos/components/add-products-dialog";
 import { BookingStatusBadge } from "@/features/reservas/components/booking-status-badge";
 import { RescheduleBookingDialog } from "@/features/reservas/components/reschedule-booking-dialog";
@@ -249,52 +250,60 @@ export function BookingsList() {
                       })}
                     </TableCell>
                     <TableCell>
-                      {booking.status === "CONFIRMED" && (
-                        <div className="flex items-center justify-end gap-1">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => setCollectingBooking(booking)}
-                            className="text-muted-foreground hover:text-foreground h-7 px-2 text-xs"
-                            title="Cuenta del turno: consumos y quién va pagando"
-                          >
-                            {booking.settledAt ? "Cuenta ✓" : "Cuenta"}
-                          </Button>
-                          {new Date(booking.slot.startsAt) < new Date() &&
-                            (booking.noShowAt ? (
-                              <span className="text-destructive px-2 text-xs font-medium">
-                                Ausente
-                              </span>
-                            ) : (
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => void handleNoShow(booking)}
-                                disabled={markNoShow.isPending}
-                                className="text-muted-foreground hover:text-destructive h-7 px-2 text-xs"
-                              >
-                                Ausente
-                              </Button>
-                            ))}
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => setReschedulingBooking(booking)}
-                            className="text-muted-foreground hover:text-foreground h-7 px-2 text-xs"
-                          >
-                            Reprogramar
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => void handleCancel(booking)}
-                            disabled={cancelBooking.isPending}
-                            className="text-muted-foreground hover:text-destructive h-7 px-2 text-xs"
-                          >
-                            Cancelar
-                          </Button>
-                        </div>
-                      )}
+                      <div className="flex items-center justify-end gap-1">
+                        <HistoryButton
+                          entity="Booking"
+                          entityId={booking.id}
+                          title={`la reserva de ${booking.playerName}`}
+                          className="text-muted-foreground hover:text-foreground h-7 px-2 text-xs"
+                        />
+                        {booking.status === "CONFIRMED" && (
+                          <>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => setCollectingBooking(booking)}
+                              className="text-muted-foreground hover:text-foreground h-7 px-2 text-xs"
+                              title="Cuenta del turno: consumos y quién va pagando"
+                            >
+                              {booking.settledAt ? "Cuenta ✓" : "Cuenta"}
+                            </Button>
+                            {new Date(booking.slot.startsAt) < new Date() &&
+                              (booking.noShowAt ? (
+                                <span className="text-destructive px-2 text-xs font-medium">
+                                  Ausente
+                                </span>
+                              ) : (
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => void handleNoShow(booking)}
+                                  disabled={markNoShow.isPending}
+                                  className="text-muted-foreground hover:text-destructive h-7 px-2 text-xs"
+                                >
+                                  Ausente
+                                </Button>
+                              ))}
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => setReschedulingBooking(booking)}
+                              className="text-muted-foreground hover:text-foreground h-7 px-2 text-xs"
+                            >
+                              Reprogramar
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => void handleCancel(booking)}
+                              disabled={cancelBooking.isPending}
+                              className="text-muted-foreground hover:text-destructive h-7 px-2 text-xs"
+                            >
+                              Cancelar
+                            </Button>
+                          </>
+                        )}
+                      </div>
                     </TableCell>
                   </TableRow>
                 ))}

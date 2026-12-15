@@ -1,5 +1,6 @@
 import "server-only";
 
+import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { clearSessionCookie, getSessionToken } from "@/lib/session";
 import { apiServerFetch } from "@/lib/api/server-client";
@@ -41,6 +42,16 @@ export async function proxyPublicToApi(
   return forward(apiPath, options);
 }
 
+/**
+ * The person's browser, for the audit log. Without it every operation of the panel would be
+ * stored as made from this server. The address is not forwarded: the API only trusts the one
+ * its own proxy sees.
+ */
+export async function browserHeaders(): Promise<Record<string, string>> {
+  const userAgent = (await headers()).get("user-agent");
+  return userAgent ? { "User-Agent": userAgent } : {};
+}
+
 async function forward(
   apiPath: string,
   options: ProxyOptions,
@@ -51,6 +62,7 @@ async function forward(
       method: options.method ?? "GET",
       body: options.body,
       token,
+      headers: await browserHeaders(),
     });
     if (data === undefined) {
       return new NextResponse(null, { status: 204 });

@@ -7,6 +7,7 @@ import {
   BarChart3,
   Boxes,
   CalendarDays,
+  History,
   Settings,
   LayoutDashboard,
   Lightbulb,
@@ -54,6 +55,7 @@ const GTP_NAV: NavItem[] = [
 
 const ADMIN_NAV: NavItem[] = [
   { href: "/panel/reportes", label: "Reportes", icon: BarChart3 },
+  { href: "/panel/auditoria", label: "Auditoría", icon: History },
   { href: "/panel/productos", label: "Productos", icon: ShoppingBasket },
   { href: "/panel/configuracion", label: "Configuración", icon: Settings },
 ];

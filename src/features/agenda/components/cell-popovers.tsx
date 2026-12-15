@@ -21,6 +21,7 @@ import {
   Wallet,
   X,
 } from "lucide-react";
+import { HistoryButton } from "@/features/auditoria/components/history-dialog";
 import { AddProductsDialog } from "@/features/productos/components/add-products-dialog";
 import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -533,6 +534,12 @@ export function BookingActions({
             {cancelBooking.isPending ? "Cancelando…" : "Cancelar"}
           </Button>
         </div>
+        <HistoryButton
+          entity="Booking"
+          entityId={booking.id}
+          title={`la reserva de ${booking.playerName}`}
+          className="text-muted-foreground -mt-1 w-full"
+        />
       </div>
 
       <AddProductsDialog
@@ -708,6 +715,12 @@ export function PendingActions({ booking, onDone }: { booking: Booking; onDone: 
           El jugador aún no envió el comprobante de pago.
         </p>
       )}
+      <HistoryButton
+        entity="Booking"
+        entityId={booking.id}
+        title={`la reserva de ${booking.playerName}`}
+        className="text-muted-foreground -mt-1 w-full"
+      />
     </div>
 
     <AddProductsDialog

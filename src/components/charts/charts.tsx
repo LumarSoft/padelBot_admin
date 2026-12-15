@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { useEffect, useRef, useState } from "react";
 
 /**
- * The board's charts: SVG drawn at the container's real width (no chart library in this
- * project, same as the rest of the console). Every chart answers the pointer — a crosshair
- * snaps to the month on time series, the mark itself is the target on bars and slices — and
- * a click on a category filters the whole board, the way a Power BI visual cross-filters.
+ * The panel's charts: SVG drawn at the container's real width (no chart library in this
+ * project). Every chart answers the pointer — a crosshair snaps to the period on time series,
+ * the mark itself is the target on bars — and every one has its numbers in a table below it,
+ * so nothing depends on telling two colors apart. Series colors: `--viz-1..3` in globals.css.
  */
 
 // ── Shared ───────────────────────────────────────────────────────────────────
@@ -115,7 +114,7 @@ export function Legend({
   );
 }
 
-/** Nice axis ticks between min and max (min may be negative). */
+/** Nice axis ticks that cover min and max (min may be negative): no mark ends above the last one. */
 function ticks(min: number, max: number, count = 4): number[] {
   const span = max - min || 1;
   const raw = span / count;
@@ -123,7 +122,7 @@ function ticks(min: number, max: number, count = 4): number[] {
   const step = [1, 2, 2.5, 5, 10].map((m) => m * pow).find((s) => s >= raw) ?? raw;
   const start = Math.floor(min / step) * step;
   const out: number[] = [];
-  for (let v = start; v <= max + step * 0.001; v += step) out.push(Number(v.toFixed(10)));
+  for (let v = start; v < max + step * 0.999; v += step) out.push(Number(v.toFixed(10)));
   return out;
 }
 
@@ -199,6 +198,8 @@ export function TimeChart({
   const padT = 10;
   const padB = 24;
   const plotW = Math.max(0, width - padL - padR);
+  // A date needs about 42 px: on a phone fewer labels fit than the caller asked for.
+  const labelStep = Math.max(xLabelEvery, Math.ceil(42 / Math.max(1, plotW / Math.max(1, n))));
   const plotH = height - padT - padB;
   const band = n ? plotW / n : 0;
   const x = (i: number) => padL + band * (i + 0.5);
@@ -235,7 +236,8 @@ export function TimeChart({
           ))}
 
           {labels.map((label, i) =>
-            i % xLabelEvery === 0 || i === n - 1 ? (
+            // The last label always shows, unless the previous one is too close to it.
+            i === n - 1 || (i % labelStep === 0 && n - 1 - i >= labelStep * 0.6) ? (
               <text key={label} x={x(i)} y={height - 6} textAnchor="middle" fontSize="11" fill={AXIS}>
                 {label}
               </text>
@@ -481,182 +483,6 @@ export function HBars({
   );
 }
 
-// ── Donut ────────────────────────────────────────────────────────────────────
-
-export function Donut({
-  slices,
-  format,
-  center,
-  selected,
-  onSelect,
-  ariaLabel,
-}: {
-  slices: { key: string; label: string; value: number; color: string }[];
-  format: (v: number) => string;
-  center: ReactNode;
-  selected?: string | null;
-  onSelect?: (key: string) => void;
-  ariaLabel: string;
-}) {
-  const [hover, setHover] = useState<string | null>(null);
-  const total = slices.reduce((a, s) => a + s.value, 0) || 1;
-  const size = 180;
-  const r = 70;
-  const stroke = 26;
-  const c = 2 * Math.PI * r;
-  const offsets = cumulativeStarts(slices.map((s) => (s.value / total) * c));
-  return (
-    <div className="flex items-center gap-5">
-      <div className="relative shrink-0" style={{ width: size, height: size }}>
-        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={ariaLabel}>
-          <g transform={`rotate(-90 ${size / 2} ${size / 2})`}>
-            {slices.map((s, i) => {
-              const len = (s.value / total) * c;
-              const offset = offsets[i];
-              const gap = slices.filter((x) => x.value > 0).length > 1 ? 2 : 0;
-              const el = (
-                <circle
-                  key={s.key}
-                  cx={size / 2}
-                  cy={size / 2}
-                  r={r}
-                  fill="none"
-                  stroke={s.color}
-                  strokeWidth={hover === s.key ? stroke + 4 : stroke}
-                  strokeDasharray={`${Math.max(0, len - gap)} ${c - Math.max(0, len - gap)}`}
-                  strokeDashoffset={-offset}
-                  opacity={selected && selected !== s.key ? 0.3 : 1}
-                  className={onSelect ? "cursor-pointer" : undefined}
-                  onPointerEnter={() => setHover(s.key)}
-                  onPointerLeave={() => setHover(null)}
-                  onClick={() => onSelect?.(s.key)}
-                />
-              );
-              return el;
-            })}
-          </g>
-        </svg>
-        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-          {center}
-        </div>
-      </div>
-      <ul className="min-w-0 flex-1 space-y-2 text-sm">
-        {slices.map((s) => (
-          <li key={s.key}>
-            <button
-              type="button"
-              onClick={() => onSelect?.(s.key)}
-              onPointerEnter={() => setHover(s.key)}
-              onPointerLeave={() => setHover(null)}
-              className={cn(
-                "flex w-full items-center justify-between gap-3 rounded-md px-1.5 py-1 text-left transition-colors",
-                "hover:bg-foreground/5",
-                selected === s.key && "bg-foreground/10",
-                selected && selected !== s.key && "opacity-50",
-              )}
-            >
-              <span className="flex items-center gap-2">
-                <span className="size-2.5 rounded-sm" style={{ background: s.color }} />
-                {s.label}
-              </span>
-              <span className="tabular-nums">
-                <span className="font-semibold">{format(s.value)}</span>{" "}
-                <span className="text-muted-foreground text-xs">{Math.round((s.value / total) * 100)}%</span>
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-// ── Waterfall ────────────────────────────────────────────────────────────────
-
-export function Waterfall({
-  steps,
-  format,
-  axisFormat = format,
-  ariaLabel,
-  height = 240,
-}: {
-  steps: WaterfallStep[];
-  format: (v: number) => string;
-  axisFormat?: (v: number) => string;
-  ariaLabel: string;
-  height?: number;
-}) {
-  const [ref, width] = useWidth<HTMLDivElement>();
-  const [tip, setTip] = useState<TooltipState | null>(null);
-  const bars = waterfallLevels(steps);
-  const yTicks = ticks(Math.min(0, ...bars.flatMap((b) => [b.from, b.to])), Math.max(0, ...bars.flatMap((b) => [b.from, b.to])));
-  const yMin = yTicks[0];
-  const yMax = yTicks[yTicks.length - 1];
-  const padL = 64;
-  const padB = 46;
-  const padT = 16;
-  const plotW = Math.max(0, width - padL - 8);
-  const plotH = height - padT - padB;
-  const band = steps.length ? plotW / steps.length : 0;
-  const y = (v: number) => padT + plotH - ((v - yMin) / (yMax - yMin || 1)) * plotH;
-  const color = (k: string) =>
-    k === "out" ? "var(--viz-2)" : k === "in" || k === "start" ? "var(--viz-1)" : "var(--foreground)";
-
-  return (
-    <div ref={ref} className="relative w-full" style={{ height }}>
-      {width > 0 && (
-        <svg width={width} height={height} role="img" aria-label={ariaLabel}>
-          {yTicks.map((v) => (
-            <g key={v}>
-              <line x1={padL} x2={width - 8} y1={y(v)} y2={y(v)} stroke={v === 0 ? AXIS : GRID} />
-              <text x={padL - 8} y={y(v)} dy="0.32em" textAnchor="end" fontSize="11" fill={AXIS}>
-                {axisFormat(v)}
-              </text>
-            </g>
-          ))}
-          {bars.map((b, i) => {
-            const x0 = padL + band * i + band * 0.15;
-            const w = band * 0.7;
-            const top = y(Math.max(b.from, b.to));
-            const h = Math.max(1, Math.abs(y(b.from) - y(b.to)));
-            const next = bars[i + 1];
-            return (
-              <g
-                key={b.key}
-                onPointerMove={(event) => {
-                  const box = (event.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect();
-                  setTip({
-                    x: event.clientX - box.left,
-                    y: event.clientY - box.top,
-                    title: b.label,
-                    rows: [
-                      { label: b.kind === "out" ? "Salida" : b.kind === "total" ? "Resultado" : "Entrada", value: format(b.kind === "out" ? -b.value : b.value) },
-                      { label: "Saldo después", value: format(b.to) },
-                    ],
-                  });
-                }}
-                onPointerLeave={() => setTip(null)}
-              >
-                <rect x={padL + band * i} y={padT} width={band} height={plotH} fill="transparent" />
-                <rect x={x0} y={top} width={w} height={h} rx="3" fill={color(b.kind)} opacity={b.kind === "total" ? 0.85 : 1} />
-                {next && next.kind !== "total" && next.kind !== "start" && (
-                  <line x1={x0 + w} x2={x0 + band} y1={y(b.to)} y2={y(b.to)} stroke={AXIS} strokeDasharray="2 2" />
-                )}
-                {wrapLabel(b.short ?? b.label, band - 2, 5.4).slice(0, 2).map((line, k) => (
-                  <text key={k} x={x0 + w / 2} y={height - padB + 14 + k * 13} textAnchor="middle" fontSize="10.5" fill={AXIS}>
-                    {line}
-                  </text>
-                ))}
-              </g>
-            );
-          })}
-        </svg>
-      )}
-      <Tooltip state={tip} width={width} />
-    </div>
-  );
-}
-
 /**
  * Splits an axis label into lines that fit a width (about 6.2 px per character at 11–12 px),
  * breaking only between words; SVG text does not wrap by itself.
@@ -677,37 +503,4 @@ function wrapLabel(label: string, maxWidth: number, charWidth = 6.2): string[] {
   }
   if (current) lines.push(current);
   return lines;
-}
-
-/** Start of each slice along the ring: the running sum of the lengths before it. */
-function cumulativeStarts(lengths: number[]): number[] {
-  const out: number[] = [];
-  let running = 0;
-  for (const len of lengths) {
-    out.push(running);
-    running += len;
-  }
-  return out;
-}
-
-type WaterfallStep = {
-  key: string;
-  label: string;
-  /** Axis label when the full one does not fit under a column; the tooltip keeps the full one. */
-  short?: string;
-  value: number;
-  kind: "start" | "in" | "out" | "total";
-};
-
-/** Level before and after each step of a cascade; totals and the start sit on zero. */
-function waterfallLevels(steps: WaterfallStep[]) {
-  const out: (WaterfallStep & { from: number; to: number })[] = [];
-  let level = 0;
-  for (const s of steps) {
-    const from = s.kind === "total" || s.kind === "start" ? 0 : level;
-    const to = s.kind === "total" || s.kind === "start" ? s.value : level + (s.kind === "in" ? s.value : -s.value);
-    level = to;
-    out.push({ ...s, from, to });
-  }
-  return out;
 }
