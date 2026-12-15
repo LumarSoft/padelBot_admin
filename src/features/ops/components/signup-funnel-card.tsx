@@ -54,7 +54,7 @@ export function SignupFunnelCard() {
                 <span className="text-muted-foreground w-28 text-right text-xs tabular-nums">
                   {formatCount(step.visits)}
                   {lost !== null && lost > 0 && (
-                    <span className={i === worst ? "font-medium text-amber-600 dark:text-amber-400" : ""}>
+                    <span className={i === worst ? "font-medium text-amber-700 dark:text-amber-400" : ""}>
                       {" "}
                       · −{lost}%
                     </span>

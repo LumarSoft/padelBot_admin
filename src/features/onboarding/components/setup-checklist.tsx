@@ -64,7 +64,7 @@ export function SetupChecklist({
     return (
       <Card className="border-emerald-500/40 bg-emerald-500/[0.06]">
         <CardContent className="flex items-center gap-3 py-1">
-          <CheckCircle2 className="size-5 shrink-0 text-emerald-600 dark:text-emerald-500" />
+          <CheckCircle2 className="size-5 shrink-0 text-emerald-700 dark:text-emerald-500" />
           <div className="min-w-0">
             <p className="font-medium text-emerald-700 dark:text-emerald-400">
               Cuenta configurada completamente de forma correcta
@@ -110,7 +110,7 @@ export function SetupChecklist({
             return (
               <li key={step.id} className="flex items-center gap-2.5 text-sm">
                 {isDone ? (
-                  <Check className="animate-scale-in size-4 shrink-0 text-emerald-600 dark:text-emerald-500" />
+                  <Check className="animate-scale-in size-4 shrink-0 text-emerald-700 dark:text-emerald-500" />
                 ) : (
                   <CircleDashed className="text-muted-foreground size-4 shrink-0" />
                 )}

@@ -60,12 +60,12 @@ export default async function DashboardLayout({
             </span>
             {/* The owner's name is also a way to Facturación (the phone's menu has the card too). */}
             {user.role === "owner" ? (
-              <Link href="/panel/facturacion" className="min-w-0 hover:opacity-80">
+              <Link href="/panel/facturacion" className="min-w-0 hover:opacity-80 md:max-lg:hidden">
                 <p className="truncate text-sm font-medium">{user.name}</p>
                 <p className="text-muted-foreground truncate text-xs">{user.email}</p>
               </Link>
             ) : (
-              <div className="min-w-0">
+              <div className="min-w-0 md:max-lg:hidden">
                 <p className="truncate text-sm font-medium">{user.name}</p>
                 <p className="text-muted-foreground truncate text-xs">
                   {user.email}

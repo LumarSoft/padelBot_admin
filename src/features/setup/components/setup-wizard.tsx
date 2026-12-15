@@ -162,7 +162,7 @@ export function SetupWizard({ clubName }: { clubName: string }) {
                   className={cn(
                     "ease-spring flex size-7 shrink-0 items-center justify-center rounded-lg transition-all duration-300",
                     isDone
-                      ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-500"
+                      ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-500"
                       : isCurrent
                         ? "bg-brand text-white"
                         : "bg-foreground/[0.05] text-muted-foreground",

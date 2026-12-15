@@ -107,7 +107,7 @@ export function AgendaCell({
       (slot?.competition
         ? "border-dashed border-brand/40 bg-brand/[0.07] text-foreground"
         : "border-dashed border-destructive/30 bg-destructive/5 text-muted-foreground"),
-    kind === "empty" && "border-dashed border-emerald-400/30 bg-emerald-400/[0.08] text-muted-foreground/70",
+    kind === "empty" && "border-dashed border-emerald-400/30 bg-emerald-400/[0.08] text-muted-foreground",
   );
 
   const content = (
@@ -115,7 +115,7 @@ export function AgendaCell({
       {kind === "booked" && isSettled && (
         <>
           <span className="line-clamp-1 font-medium">{booking!.playerName}</span>
-          <span className="flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400">
+          <span className="flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400">
             <CheckCircle2 className="size-3" />
             Finalizado
           </span>
@@ -136,7 +136,7 @@ export function AgendaCell({
             {formatPrice(booking!.slot.priceCents)}
             {depositPaid > 0 && (
               <span
-                className="inline-flex items-center gap-0.5 font-medium text-emerald-600 dark:text-emerald-400"
+                className="inline-flex items-center gap-0.5 font-medium text-emerald-800 dark:text-emerald-400"
                 title={`Seña de ${formatPrice(depositPaid)} paga`}
               >
                 <CheckCircle2 className="size-2.5" />
@@ -150,7 +150,7 @@ export function AgendaCell({
       {kind === "pending" && (
         <>
           <span className="line-clamp-1 font-medium">{pending!.playerName}</span>
-          <span className="flex items-center gap-1 font-medium text-amber-600 dark:text-amber-400">
+          <span className="flex items-center gap-1 font-medium text-amber-700 dark:text-amber-400">
             {pending!.hasReceipt ? (
               <>
                 <FileCheck2 className="size-3" />
@@ -169,7 +169,7 @@ export function AgendaCell({
       {kind === "freed" && (
         <>
           <span
-            className="flex items-center gap-1 font-medium text-emerald-600 dark:text-emerald-400"
+            className="flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400"
             title={fijoDeclined ? `${freedBooking!.playerName} avisó que no viene: la cancha quedó libre solo esta fecha` : undefined}
           >
             <RotateCcw className="size-3" />

@@ -833,7 +833,7 @@ export function ScannerShowcase() {
                 type="button"
                 onClick={toggleSound}
                 aria-pressed={soundOn}
-                aria-label={soundOn ? "Silenciar los sonidos del escaneo" : "Escuchar cómo suena cada escaneo"}
+                aria-label={soundOn ? "Silenciar los sonidos del escaneo" : "Escuchalo: cómo suena cada escaneo"}
                 className="border-chalk/20 text-fog hover:border-chalk/50 hover:text-chalk focus-visible:ring-ball/50 bg-ink/60 absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[11px] font-semibold tracking-wide uppercase backdrop-blur-sm transition-colors focus-visible:ring-3 focus-visible:outline-none"
               >
                 {soundOn ? <Volume2 className="size-3.5" /> : <VolumeX className="size-3.5" />}

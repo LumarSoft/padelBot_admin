@@ -104,7 +104,7 @@ export function AgendaScreen({ initialDayKey }: { initialDayKey?: string } = {})
 
             {courts.length > 0 && (
               <Select value={courtId} onValueChange={(v) => setCourtId(v ?? "")}>
-                <SelectTrigger className="w-48">
+                <SelectTrigger className="w-48" aria-label="Cancha">
                   <SelectValue>
                     {(v) =>
                       !v || v === ""

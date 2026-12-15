@@ -92,7 +92,7 @@ export function AppSidebar({
                   type="button"
                   onClick={toggle}
                   aria-expanded={!collapsed}
-                  aria-label={collapsed ? "Expandir menú" : "Contraer menú"}
+                  aria-label={collapsed ? "Expandir menú" : undefined}
                   className="text-muted-foreground hover:bg-foreground/[0.045] hover:text-foreground mb-1 flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors dark:hover:bg-white/[0.05]"
                 />
               }
@@ -110,7 +110,9 @@ export function AppSidebar({
                 )}
               >
                 Contraer menú
-                <kbd className="border-border/80 bg-background/60 rounded border px-1.5 py-px font-sans text-[10px] font-medium">
+                <kbd
+                  aria-hidden="true"
+                  className="border-border/80 bg-background/60 rounded border px-1.5 py-px font-sans text-[10px] font-medium">
                   {shortcut}
                 </kbd>
               </span>

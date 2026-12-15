@@ -43,7 +43,7 @@ export function HistoryDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle>Historial de {title}</DialogTitle>
+          <DialogTitle>Historial {/^el /.test(title) ? `d${title}` : `de ${title}`}</DialogTitle>
           <DialogDescription>
             Del estado original al actual: quién hizo cada cambio, cuándo y qué valor había antes.
           </DialogDescription>

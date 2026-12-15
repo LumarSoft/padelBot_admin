@@ -72,7 +72,7 @@ function MercadoPagoCard() {
           </div>
         ) : connected ? (
           <div className="flex items-center justify-between gap-3">
-            <span className="flex items-center gap-2 text-sm font-medium text-emerald-600 dark:text-emerald-500">
+            <span className="flex items-center gap-2 text-sm font-medium text-emerald-700 dark:text-emerald-500">
               <CheckCircle2 className="animate-scale-in size-4" />
               MercadoPago conectado
             </span>

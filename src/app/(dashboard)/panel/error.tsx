@@ -38,7 +38,7 @@ export default function PanelError({
 
   return (
     <div className="animate-fade-up flex min-h-[60vh] flex-col items-center justify-center gap-5 px-4 text-center">
-      <div className="flex size-14 items-center justify-center rounded-2xl bg-amber-500/12 text-amber-600 ring-1 ring-amber-500/20 dark:text-amber-400">
+      <div className="flex size-14 items-center justify-center rounded-2xl bg-amber-500/12 text-amber-700 ring-1 ring-amber-500/20 dark:text-amber-400">
         <TriangleAlert className="size-7" />
       </div>
       <div className="max-w-md space-y-1.5">

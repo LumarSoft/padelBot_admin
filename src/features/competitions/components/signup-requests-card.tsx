@@ -13,7 +13,7 @@ export function SignupRequestsCard({ competitionId }: { competitionId: string })
   return (
     <div className="rounded-xl border border-amber-500/30 bg-amber-500/[0.06] px-4 py-3">
       <p className="flex items-center gap-2 text-sm font-medium">
-        <MessageCircleMore className="size-4 text-amber-600 dark:text-amber-400" />
+        <MessageCircleMore className="size-4 text-amber-700 dark:text-amber-400" />
         {pending.length === 1
           ? "1 jugador pidió anotarse por WhatsApp"
           : `${pending.length} jugadores pidieron anotarse por WhatsApp`}

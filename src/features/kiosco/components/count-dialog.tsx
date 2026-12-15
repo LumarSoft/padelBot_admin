@@ -104,7 +104,7 @@ export function CountDialog({
                       className={cn(
                         "shrink-0 font-medium tabular-nums",
                         tone === "short" && "text-destructive",
-                        tone === "over" && "text-amber-600 dark:text-amber-400",
+                        tone === "over" && "text-amber-700 dark:text-amber-400",
                         tone === "new" && "text-muted-foreground",
                       )}
                     >

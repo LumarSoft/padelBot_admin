@@ -184,7 +184,7 @@ function FirstDayProgressCell({ progress }: { progress?: TeamMemberFirstDay }) {
       className="flex flex-col gap-1"
       title={complete ? "Ya hizo las cinco tareas del primer día" : `Le falta: ${pending.map((t) => t.title.toLowerCase()).join(" · ")}`}
     >
-      <span className={complete ? "font-medium text-emerald-600 dark:text-emerald-500" : "tabular-nums"}>
+      <span className={complete ? "font-medium text-emerald-700 dark:text-emerald-500" : "tabular-nums"}>
         {complete ? "Completo ✓" : `${progress.doneCount} de ${progress.total}`}
       </span>
       {!complete && (

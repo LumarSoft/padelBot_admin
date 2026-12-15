@@ -41,7 +41,7 @@ export function ConnectionStatus() {
   return (
     <div
       role="status"
-      className="sticky top-14 z-10 flex items-center justify-center gap-2 bg-amber-500 px-4 py-2 text-center text-sm font-medium text-white"
+      className="sticky top-14 z-10 flex items-center justify-center gap-2 bg-amber-500 px-4 py-2 text-center text-sm font-medium text-amber-950"
     >
       <WifiOff className="size-4 shrink-0" />
       Sin conexión a internet. Lo que hagas no se guarda hasta que vuelva.

@@ -339,7 +339,7 @@ export function RecurringBookingsManager() {
           </TableHeader>
           <TableBody>
             {recurring.map((rb) => (
-              <TableRow key={rb.id} className={rb.isActive ? "" : "opacity-60"}>
+              <TableRow key={rb.id} className={rb.isActive ? "" : "bg-muted/40"}>
                 <TableCell>
                   <div className="flex flex-col gap-0.5">
                     <span className="font-medium">{dayLabel(rb.dayOfWeek)}</span>

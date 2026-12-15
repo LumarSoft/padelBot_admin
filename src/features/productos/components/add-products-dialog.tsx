@@ -965,7 +965,7 @@ const METHODS: {
       "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-400 dark:border-emerald-500/30",
     badgeClass:
       "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 backdrop-blur-sm",
-    iconClass: "text-emerald-600 dark:text-emerald-400",
+    iconClass: "text-emerald-700 dark:text-emerald-400",
   },
   {
     value: "QR",
@@ -1086,7 +1086,7 @@ function SettlementSection({
                 {isJ1 && ` · ${playerName}`}
               </p>
               {remaining === 0 ? (
-                <span className="flex shrink-0 items-center gap-1 text-xs font-medium text-emerald-600">
+                <span className="flex shrink-0 items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
                   <CheckCircle2 className="size-3.5" />
                   Al día
                 </span>

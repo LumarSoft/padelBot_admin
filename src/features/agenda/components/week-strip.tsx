@@ -80,7 +80,7 @@ export function WeekStrip({
             key={day}
             type="button"
             onClick={() => onSelectDay(day)}
-            aria-label={`Ver ${day} (${pct}% ocupado)`}
+            aria-pressed={selected}
             className={cn(
               "flex flex-col items-center gap-1 rounded-lg border px-1 py-1.5 text-xs transition-colors",
               selected ? "border-brand bg-brand/10" : "hover:bg-accent/60",
@@ -102,6 +102,7 @@ export function WeekStrip({
             <span className="text-muted-foreground tabular-nums">
               {occupied}/{total}
             </span>
+            <span className="sr-only">turnos ocupados ({pct}%)</span>
           </button>
         );
       })}

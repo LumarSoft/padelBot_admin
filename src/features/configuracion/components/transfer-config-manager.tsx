@@ -287,7 +287,7 @@ function TransferConfigForm({
 
             {verificationMode === "AUTO" && !noDeposit && (
               <div className="border-border/70 flex items-start gap-3 rounded-xl border border-dashed p-3">
-                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-500" />
+                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-700 dark:text-emerald-500" />
                 <p className="text-muted-foreground text-xs text-pretty">
                   <span className="text-foreground font-medium">Exige el DNI del titular.</span>{" "}
                   Obligatorio con el cobro automático: el bot lo necesita para reconocer la
@@ -458,7 +458,7 @@ function MercadoPagoConnect({ noDeposit }: { noDeposit: boolean }) {
             </span>
           ) : connected ? (
             <>
-              <span className="flex items-center gap-1.5 text-sm font-medium text-emerald-600 dark:text-emerald-500">
+              <span className="flex items-center gap-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-500">
                 <CheckCircle2 className="size-4" />
                 Conectada
               </span>

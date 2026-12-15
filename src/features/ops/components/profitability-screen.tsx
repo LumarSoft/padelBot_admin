@@ -194,7 +194,7 @@ function ClubRow({ club }: { club: ClubProfitRow }) {
       <TableCell
         className={cn(
           "pr-4 text-right tabular-nums",
-          overCredits && "text-amber-600 dark:text-amber-400",
+          overCredits && "text-amber-700 dark:text-amber-400",
         )}
       >
         {formatCount(club.credits.used)}
@@ -212,7 +212,7 @@ function DollarNote({ usdArs }: { usdArs: ProfitabilityReport["usdArs"] }) {
     <p
       className={cn(
         "text-xs text-pretty",
-        stale ? "text-amber-600 dark:text-amber-400" : "text-muted-foreground",
+        stale ? "text-amber-700 dark:text-amber-400" : "text-muted-foreground",
       )}
     >
       Dólar {quote} a {formatPrice(usdArs.rate * 100)}
@@ -265,7 +265,7 @@ function Breakdown({ report }: { report: ProfitabilityReport }) {
             de salida → <strong>{usd(ai.costUsd)}</strong>
             {ai.steps > 0 && ` (${usd(perStep)} por paso)`}.
             {ai.priceEstimated && (
-              <span className="text-amber-600 dark:text-amber-400">
+              <span className="text-amber-700 dark:text-amber-400">
                 {" "}
                 Precio estimado: el modelo no tiene uno cargado (OPENAI_PRICE_INPUT_PER_MTOK y
                 OPENAI_PRICE_OUTPUT_PER_MTOK).

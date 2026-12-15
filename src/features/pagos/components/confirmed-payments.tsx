@@ -134,6 +134,7 @@ export function ConfirmedPayments() {
             </Button>
             <Input
               type="date"
+              aria-label="Día que se muestra"
               value={day}
               onChange={(e) => setDay(e.target.value || todayKey())}
               className="w-40"
