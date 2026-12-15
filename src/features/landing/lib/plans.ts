@@ -7,7 +7,8 @@
  * the business plan.
  *
  * The landing shows each fee in dollars and its peso equivalent at the business plan's
- * exchange rate (ARS 1.520 per USD, dólar oficial BNA of 6 Aug 2026).
+ * reference exchange rate (ARS 1.600 per USD, close to the dólar oficial BNA of 14 Dec 2026),
+ * the same rate the financial model uses.
  */
 
 import type { PlanKey } from "@/lib/plans";
@@ -30,11 +31,12 @@ export const TRIAL_DAYS = 14;
 
 export const TRIAL_LABEL = `${TRIAL_DAYS} días gratis`;
 
-/** The business plan's exchange rate: ARS per USD (dólar oficial BNA, 6 Aug 2026). */
-export const USD_ARS_RATE = 1_520;
+/** The business plan's reference exchange rate: ARS per USD (normalized; close to the BNA rate of 14 Dec 2026). */
+export const USD_ARS_RATE = 1_600;
 
 /** When and where that rate comes from, for the note under the prices. */
-export const USD_ARS_RATE_SOURCE = "dólar oficial BNA del 6 de agosto de 2026";
+export const USD_ARS_RATE_SOURCE =
+  "referencia del plan, próxima al dólar oficial BNA del 14 de diciembre de 2026";
 
 function plan(
   key: PlanKey,
