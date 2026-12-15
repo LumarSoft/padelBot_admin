@@ -298,7 +298,7 @@ function RevenueChart({ days }: { days: RevenueDay[] }) {
   // Smooth line path through daily totals
   const points = totals.map((v, i) => ({
     x: i * gap + gap / 2,
-    y: H - (v / maxTotal) * (H - 4),
+    y: H - (v / maxTotal) * H,
   }));
 
   // Cardinal spline (catmull-rom simplified)
@@ -315,9 +315,6 @@ function RevenueChart({ days }: { days: RevenueDay[] }) {
   }
 
   const linePath = smoothPath(points);
-  const areaPath =
-    linePath +
-    ` L ${points[points.length - 1].x} ${H} L ${points[0].x} ${H} Z`;
 
   // Label density
   const labelStep = days.length <= 10 ? 1 : days.length <= 35 ? 5 : 14;
@@ -333,7 +330,7 @@ function RevenueChart({ days }: { days: RevenueDay[] }) {
           </span>
         ))}
         <span className="flex items-center gap-1.5 text-xs">
-          <span className="inline-block h-px w-4 bg-brand/60 [border-top:2px_dashed]" />
+          <span className="border-foreground/70 inline-block h-0 w-4 border-t-2 border-dashed" />
           <span className="text-muted-foreground">Tendencia</span>
         </span>
       </div>
@@ -353,7 +350,7 @@ function RevenueChart({ days }: { days: RevenueDay[] }) {
             return (
               <div
                 key={day.dateKey}
-                className="group/col flex flex-1 flex-col items-center justify-end"
+                className="group/col relative flex min-w-0 flex-1 flex-col items-center justify-end"
                 title={[
                   friendlyDate(day.dateKey),
                   `Total: ${formatPrice(total)}`,
@@ -365,8 +362,11 @@ function RevenueChart({ days }: { days: RevenueDay[] }) {
                     : []),
                 ].join("\n")}
               >
-                {/* Hover: total above bar */}
-                <span className="mb-0.5 text-[9px] tabular-nums text-muted-foreground opacity-0 transition-opacity group-hover/col:opacity-100">
+                {/* Hover: total above bar. Out of flow, so a hidden amount never widens its column. */}
+                <span
+                  className="text-muted-foreground pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 text-[9px] whitespace-nowrap tabular-nums opacity-0 transition-opacity group-hover/col:opacity-100"
+                  style={{ bottom: `${barH + 16}px` }}
+                >
                   {total > 0 ? formatPrice(total) : ""}
                 </span>
 
@@ -393,7 +393,7 @@ function RevenueChart({ days }: { days: RevenueDay[] }) {
                 {/* Date label */}
                 <span
                   className={cn(
-                    "mt-0.5 text-[9px] tabular-nums",
+                    "mt-0.5 h-3.5 text-[9px] leading-3.5 whitespace-nowrap tabular-nums",
                     showLabel ? "text-muted-foreground" : "invisible",
                   )}
                 >
@@ -412,37 +412,17 @@ function RevenueChart({ days }: { days: RevenueDay[] }) {
             className="pointer-events-none absolute top-0 right-0 left-0 h-24 w-full overflow-visible"
             aria-hidden
           >
-            <defs>
-              <linearGradient id="area-grad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="oklch(var(--brand))" stopOpacity="0.15" />
-                <stop offset="100%" stopColor="oklch(var(--brand))" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            {/* Area fill */}
-            <path d={areaPath} fill="url(#area-grad)" />
-            {/* Line */}
             <path
               d={linePath}
               fill="none"
-              stroke="oklch(var(--brand))"
+              stroke="var(--foreground)"
               strokeWidth="1.5"
               strokeOpacity="0.7"
+              strokeDasharray="5 4"
+              vectorEffect="non-scaling-stroke"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            {/* Dots on data points */}
-            {points.map((pt, i) =>
-              totals[i] > 0 ? (
-                <circle
-                  key={i}
-                  cx={pt.x}
-                  cy={pt.y}
-                  r="2"
-                  fill="oklch(var(--brand))"
-                  fillOpacity="0.8"
-                />
-              ) : null,
-            )}
           </svg>
         )}
       </div>
