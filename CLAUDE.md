@@ -14,8 +14,7 @@ This project uses **Next.js 16.2.9** with **React 19** and **Tailwind CSS v4**. 
 - `npm run build` — production build
 - `npm run start` — serve the production build
 - `npm run lint` — run ESLint
-
-No test runner is configured yet.
+- `npm test` — Node's own test runner over `src/**/*.test.ts` (no dependency: Node 22.18+ strips the types). It only reaches pure modules: a tested file imports with a relative path and its extension, and uses the `@/` alias for types only.
 
 ## Product
 
@@ -52,6 +51,8 @@ App Router project. Code is split between routing (`src/app/`) and a feature-fir
 **Ops follow-up:** each club has a ficha at `/ops/clubes/[id]` (plan, dates, 6 months of credits, bookings and margin, where it came from, our notes). Leads have a call-back date ("Para hoy" list), a reason when marked lost and the campaign they came from: the landing keeps the UTM parameters for the tab (`features/landing/components/utm-capture.tsx` → `sessionStorage`, no cookie) and the signup sends them with the answers. The signup also counts each screen once per page load, anonymously (`POST /api/onboarding/funnel`), which the leads screen shows as "Dónde abandonan el registro". Negocio adds the month-by-month MRR, new paying clubs and churn, and a preview of the Monday summary.
 
 **Auditoría:** `/panel/auditoria` (owner only, `features/auditoria`) is the API's append-only log in three tabs kept in `?tab=`: «Actividad» (filters by element, action, person and player; each row opens what changed, original value next to the new one), «Sesiones» (logins, logouts, rejected logins) and «Reporte» (by day, action and person), all with CSV. `HistoryButton` (`components/history-dialog.tsx`) shows the life of one booking or turno fijo from the Agenda, the bookings list and Configuración → Turnos fijos. `lib/labels.ts` turns stored fields and codes into Spanish; a field without a label there is not shown. The BFF identifies itself to the API with `x-client: panel` and forwards the browser's `User-Agent` (`browserHeaders` in `lib/api/proxy.ts`); the stored IP of a panel entry is this server's, not the person's, so the UI doesn't show it. Signing out calls `POST /auth/logout` before dropping the cookie (best-effort, 3 s).
+
+**Recorrido:** `/recorrido` (`features/recorrido`) is the 15-minute guided presentation of the product, full screen and outside the panel's frame. Only the sales demo's owner gets it: `lib/access.ts` asks the API who the token belongs to (`/auth/me`, `/clubs/me/profile`) instead of trusting the cookie, and anyone else gets the same 404 as any unknown URL, the demo club's other users included. The sidebar draws its link only for that user. Seven acts declared in `lib/acts.ts` (steps and planned seconds); each act renders from `step` alone, so going back or jumping never breaks it, and `useBeats` only times what appears inside a step. Acts 1–4 are simulated in the browser (they say «Simulación», write nothing, send nothing) with the demo club's prices and the bot's own wording in `lib/story.ts`: change it there when `bot/messages.ts` changes in the API. Act 6 reads three figures from the reports when the page opens and keeps them in `localStorage`, so it all works offline once open. Sizes are in rem: the page sets the root font size from the window, so 1280×720 and 1920×1080 show the same picture. Keys: arrows, space or PageUp/PageDown, F1–F7 (or Shift+1–7) for the acts, H for the rest.
 
 **Charts:** plain SVG in `components/charts/charts.tsx` (`TimeChart`, `HBars`, `Legend`), on the `--viz-1..3` tokens of `globals.css`, validated for color-vision deficiency in light and dark: a fixed color per series, one axis, a legend for two or more, and the numbers in a table next to it.
 

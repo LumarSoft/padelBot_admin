@@ -39,10 +39,13 @@ export function AppSidebar({
   defaultCollapsed,
   clubName,
   role,
+  showTour = false,
 }: {
   defaultCollapsed: boolean;
   clubName: string;
   role: SessionUser["role"];
+  /** The guided presentation: only the sales demo's owner has it. */
+  showTour?: boolean;
 }) {
   const [collapsed, setCollapsed] = useState(defaultCollapsed);
   const isMac = useIsMac();
@@ -81,7 +84,7 @@ export function AppSidebar({
         </div>
 
         <div className="flex-1 overflow-x-hidden overflow-y-auto">
-          <DashboardNav collapsed={collapsed} />
+          <DashboardNav collapsed={collapsed} showTour={showTour} />
         </div>
 
         <div className="border-border/60 shrink-0 border-t px-3 py-3">

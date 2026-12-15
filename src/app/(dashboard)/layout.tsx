@@ -18,6 +18,7 @@ import { AiCreditsBanner } from "@/features/plan/components/ai-credits-banner";
 import { GlobalSearch } from "@/features/dashboard/components/global-search";
 import { HelpButton } from "@/features/help/components/help-button";
 import { SignupInbox } from "@/features/competitions/components/signup-inbox";
+import { isTourOwner } from "@/features/recorrido/lib/access";
 import { TourOverlay } from "@/features/help/components/tour-overlay";
 
 export default async function DashboardLayout({
@@ -29,6 +30,8 @@ export default async function DashboardLayout({
   const user = await requireSession();
   const sidebarCollapsed =
     (await cookies()).get(SIDEBAR_COOKIE)?.value === SIDEBAR_COLLAPSED;
+  // Only draws the link. The page asks the API who this is and answers 404 to anyone else.
+  const showTour = isTourOwner(user);
 
   return (
     <div className="flex min-h-svh">
@@ -47,6 +50,7 @@ export default async function DashboardLayout({
         defaultCollapsed={sidebarCollapsed}
         clubName={user.clubName}
         role={user.role}
+        showTour={showTour}
       />
 
       {/* A full-bleed screen (the WhatsApp inbox) gets exactly the viewport's height, so its
@@ -54,7 +58,7 @@ export default async function DashboardLayout({
       <div className="flex min-w-0 flex-1 flex-col full-bleed:h-dvh">
         <header className="glass-panel border-border/60 sticky top-0 z-20 flex h-14 items-center justify-between gap-4 border-b px-4 md:px-6">
           <div className="flex min-w-0 items-center gap-3">
-            <MobileNav clubName={user.clubName} role={user.role} />
+            <MobileNav clubName={user.clubName} role={user.role} showTour={showTour} />
             <span className="md:hidden">
               <Logo showWordmark={false} />
             </span>

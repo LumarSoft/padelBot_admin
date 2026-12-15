@@ -14,7 +14,15 @@ import type { SessionUser } from "@/types/api/auth";
  * The sidebar on a phone: a hamburger in the header that slides the same navigation in from
  * the left. Following any link inside closes it.
  */
-export function MobileNav({ clubName, role }: { clubName: string; role: SessionUser["role"] }) {
+export function MobileNav({
+  clubName,
+  role,
+  showTour = false,
+}: {
+  clubName: string;
+  role: SessionUser["role"];
+  showTour?: boolean;
+}) {
   const [open, setOpen] = useState(false);
 
   function closeOnLink(event: MouseEvent<HTMLElement>) {
@@ -46,7 +54,7 @@ export function MobileNav({ clubName, role }: { clubName: string; role: SessionU
             </DialogPrimitive.Close>
           </div>
           <div className="flex-1 overflow-y-auto">
-            <DashboardNav />
+            <DashboardNav showTour={showTour} />
           </div>
           <div className="border-border/60 shrink-0 border-t px-3 py-3">
             {role === "owner" && <CreditsSidebarMeter />}
