@@ -31,6 +31,8 @@ export async function apiServerFetch<T>(
     ...init,
     headers: {
       "Content-Type": "application/json",
+      // The audit log stores where each operation came from; the app sends "mobile".
+      "x-client": "panel",
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...headers,
     },

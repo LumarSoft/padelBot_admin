@@ -4,9 +4,6 @@ import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   Banknote,
-  CalendarDays,
-  ChevronLeft,
-  ChevronRight,
   Download,
   Landmark,
   Loader2,
@@ -17,16 +14,10 @@ import {
   Target,
   TrendingDown,
   TrendingUp,
-  X,
   Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
 import {
   Select,
   SelectContent,
@@ -39,6 +30,9 @@ import { formatPrice } from "@/lib/format";
 import { queryKeys } from "@/lib/query-keys";
 import { statsService } from "@/services/stats.service";
 import { todayKey } from "@/features/agenda/lib/schedule";
+import { DateRangePicker } from "@/features/reportes/components/date-range-picker";
+import { FixedSlotsSection } from "@/features/reportes/components/fixed-slots-section";
+import { formatShortDate, lastMonths, type DateRange } from "@/features/reportes/lib/date-range";
 import type { OccupancyReport, RevenueDay, RevenueReport } from "@/types/api/stats";
 
 // ── Shared constants ──────────────────────────────────────────────────────────
@@ -90,34 +84,6 @@ const CHANNELS = [
   },
 ];
 
-// ── Date range helpers ────────────────────────────────────────────────────────
-
-type RangeMode = "month" | "custom";
-
-interface DateRange {
-  from: string; // YYYY-MM-DD
-  to: string;   // YYYY-MM-DD
-}
-
-function toDateKey(date: Date): string {
-  return date.toISOString().slice(0, 10);
-}
-
-/** Last N months as { label, from, to } objects. */
-function lastMonths(n: number) {
-  const result: { label: string; from: string; to: string; key: string }[] = [];
-  const now = new Date();
-  for (let i = 0; i < n; i++) {
-    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-    const from = toDateKey(d);
-    const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0);
-    const to = toDateKey(lastDay);
-    const label = d.toLocaleDateString("es-AR", { month: "long", year: "numeric" });
-    result.push({ label: label.charAt(0).toUpperCase() + label.slice(1), from, to, key: from.slice(0, 7) });
-  }
-  return result;
-}
-
 // ── Pure helpers ──────────────────────────────────────────────────────────────
 
 /** Money collected that day: señas + efectivo + QR. The kiosk is already inside cash/QR. */
@@ -128,11 +94,6 @@ function dayTotal(d: RevenueDay): number {
 /** Money collected in the range — same sum as {@link dayTotal}. */
 function rangeTotal(r: RevenueReport): number {
   return r.totalDepositCents + r.totalCashCents + r.totalQrCents;
-}
-
-function formatShortDate(dateKey: string): string {
-  const [, m, d] = dateKey.split("-");
-  return `${d}/${m}`;
 }
 
 function friendlyDate(dateKey: string): string {
@@ -215,141 +176,6 @@ function deriveOccupancyInsights(report: OccupancyReport) {
       : null,
     avgOccupancyPct: Math.round(avgOccupancy * 100),
   };
-}
-
-// ── Date range picker ─────────────────────────────────────────────────────────
-
-function DateRangePicker({
-  range,
-  onChange,
-}: {
-  range: DateRange;
-  onChange: (r: DateRange) => void;
-}) {
-  const [mode, setMode] = useState<RangeMode>("month");
-  const [open, setOpen] = useState(false);
-  const months = useMemo(() => lastMonths(12), []);
-
-  const label = useMemo(() => {
-    const from = new Date(range.from + "T12:00:00");
-    const to = new Date(range.to + "T12:00:00");
-    const sameMonth =
-      from.getMonth() === to.getMonth() && from.getFullYear() === to.getFullYear();
-    if (sameMonth) {
-      return from.toLocaleDateString("es-AR", { month: "long", year: "numeric" })
-        .replace(/^./, (c) => c.toUpperCase());
-    }
-    return `${formatShortDate(range.from)} — ${formatShortDate(range.to)}`;
-  }, [range]);
-
-  function selectMonth(m: { from: string; to: string }) {
-    onChange({ from: m.from, to: m.to });
-    setOpen(false);
-  }
-
-  return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger
-        className={cn(
-          "inline-flex h-8 items-center gap-2 rounded-lg border px-3 text-sm transition-all duration-200",
-          "border-border/80 bg-card/60 backdrop-blur-sm",
-          "hover:border-border hover:bg-card/80",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-          open && "border-brand/40 ring-2 ring-brand/15",
-        )}
-      >
-        <CalendarDays className="text-muted-foreground size-3.5" />
-        <span className="font-medium">{label}</span>
-      </PopoverTrigger>
-
-      <PopoverContent className="w-80 p-0" align="end">
-        {/* Mode tabs */}
-        <div className="border-b p-1 flex gap-1">
-          {(["month", "custom"] as const).map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => setMode(m)}
-              className={cn(
-                "flex-1 rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
-                mode === m
-                  ? "bg-foreground/10 text-foreground"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {m === "month" ? "Por mes" : "Rango personalizado"}
-            </button>
-          ))}
-        </div>
-
-        {mode === "month" ? (
-          <div className="p-2">
-            <div className="grid grid-cols-2 gap-1">
-              {months.map((m) => {
-                const active = m.from === range.from && m.to === range.to;
-                return (
-                  <button
-                    key={m.key}
-                    type="button"
-                    onClick={() => selectMonth(m)}
-                    className={cn(
-                      "rounded-lg px-3 py-2 text-left text-xs transition-colors",
-                      active
-                        ? "bg-brand/15 text-brand font-semibold"
-                        : "hover:bg-muted/60 text-muted-foreground hover:text-foreground",
-                    )}
-                  >
-                    {m.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ) : (
-          <div className="flex flex-col gap-3 p-3">
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium text-muted-foreground">Desde</label>
-              <input
-                type="date"
-                value={range.from}
-                max={range.to}
-                onChange={(e) => onChange({ ...range, from: e.target.value })}
-                className={cn(
-                  "h-8 w-full rounded-lg border px-2.5 text-sm outline-none",
-                  "bg-card/60 border-border/80",
-                  "focus:border-brand/40 focus:ring-2 focus:ring-brand/15",
-                  "transition-all duration-200",
-                )}
-              />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium text-muted-foreground">Hasta</label>
-              <input
-                type="date"
-                value={range.to}
-                min={range.from}
-                max={todayKey()}
-                onChange={(e) => onChange({ ...range, to: e.target.value })}
-                className={cn(
-                  "h-8 w-full rounded-lg border px-2.5 text-sm outline-none",
-                  "bg-card/60 border-border/80",
-                  "focus:border-brand/40 focus:ring-2 focus:ring-brand/15",
-                  "transition-all duration-200",
-                )}
-              />
-            </div>
-            <Button
-              size="sm"
-              className="w-full"
-              onClick={() => setOpen(false)}
-            >
-              Aplicar
-            </Button>
-          </div>
-        )}
-      </PopoverContent>
-    </Popover>
-  );
 }
 
 // ── KPI cards ─────────────────────────────────────────────────────────────────
@@ -1062,6 +888,9 @@ export function ReportsScreen() {
           </div>
         ) : null}
       </section>
+
+      {/* ── 3. Turnos fijos y recupero ──────────────────────────────────────── */}
+      <FixedSlotsSection />
     </div>
   );
 }

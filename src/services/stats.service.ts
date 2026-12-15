@@ -1,5 +1,5 @@
 import { apiClient } from "@/lib/api/client";
-import type { OccupancyReport, OverviewStats, RevenueReport } from "@/types/api/stats";
+import type { FixedSlotsReport, OccupancyReport, OverviewStats, RevenueReport } from "@/types/api/stats";
 
 export const statsService = {
   getOverview(): Promise<OverviewStats> {
@@ -14,5 +14,8 @@ export const statsService = {
     if (to) params.set("to", to);
     const qs = params.toString();
     return apiClient.get<RevenueReport>(`/api/stats/revenue${qs ? `?${qs}` : ""}`);
+  },
+  getFixedSlots(from: string, to: string): Promise<FixedSlotsReport> {
+    return apiClient.get<FixedSlotsReport>(`/api/stats/fixed-slots?from=${from}&to=${to}`);
   },
 };

@@ -32,6 +32,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { formatPrice } from "@/lib/format";
+import { HistoryButton } from "@/features/auditoria/components/history-dialog";
 import {
   SettingsEmpty,
   SettingsSection,
@@ -373,6 +374,12 @@ export function RecurringBookingsManager() {
                 </TableCell>
                 <TableCell>
                   <div className="flex items-center justify-end gap-1">
+                    <HistoryButton
+                      entity="RecurringBooking"
+                      entityId={rb.id}
+                      title={`el turno fijo de ${rb.playerName}`}
+                      className="text-muted-foreground hover:text-foreground h-8 px-2 text-xs"
+                    />
                     <Button
                       variant="ghost"
                       size="icon"

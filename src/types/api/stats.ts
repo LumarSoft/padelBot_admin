@@ -64,3 +64,47 @@ export interface RevenueReport {
   totalBookings: number;
   days: RevenueDay[];
 }
+
+/** What happened in a week with the courts of the turnos fijos. */
+export interface FixedSlotsWeek {
+  /** Monday, "YYYY-MM-DD". */
+  weekKey: string;
+  kept: number;
+  recovered: number;
+  lost: number;
+}
+
+export interface FixedSlotsSeries {
+  recurringBookingId: string;
+  playerName: string;
+  courtName: string;
+  /** 0 = Sunday … 6 = Saturday (club-local). */
+  weekday: number;
+  bandStart: string;
+  generated: number;
+  kept: number;
+  released: number;
+  recovered: number;
+  lostCents: number;
+}
+
+/** Turnos fijos: dates kept, given back and sold again (`GET /stats/fixed-slots`). */
+export interface FixedSlotsReport {
+  fromDateKey: string;
+  toDateKey: string;
+  totals: {
+    generated: number;
+    kept: number;
+    confirmedAttendance: number;
+    noShows: number;
+    released: number;
+    recovered: number;
+    /** Taken by a player the waitlist had offered that same court. */
+    recoveredByWaitlist: number;
+    recoveredCents: number;
+    lostCents: number;
+  };
+  waitlist: { joined: number; offers: number };
+  weeks: FixedSlotsWeek[];
+  series: FixedSlotsSeries[];
+}

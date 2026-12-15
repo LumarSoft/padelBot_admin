@@ -3,6 +3,7 @@ import * as z from "zod";
 import { API_MOCK } from "@/lib/env";
 import { apiServerFetch } from "@/lib/api/server-client";
 import { ApiError } from "@/lib/api/api-error";
+import { browserHeaders } from "@/lib/api/proxy";
 import {
   createMockSessionToken,
   setSessionCookie,
@@ -59,6 +60,7 @@ async function login(body: unknown): Promise<NextResponse> {
       : await apiServerFetch<ApiLoginResponse>("/auth/login", {
           method: "POST",
           body: { email, password },
+          headers: await browserHeaders(),
         });
 
     await setSessionCookie(token);
