@@ -139,7 +139,7 @@ export function SentScreen({ answers }: { answers: SignupAnswers }) {
         <svg
           aria-hidden
           viewBox="0 0 48 48"
-          className="size-9 text-emerald-600 dark:text-emerald-500"
+          className="size-9 text-emerald-700 dark:text-emerald-500"
           fill="none"
           stroke="currentColor"
           strokeWidth="3.5"

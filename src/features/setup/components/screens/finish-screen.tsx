@@ -50,8 +50,8 @@ export function FinishScreen({
           className={cn(
             "animate-scale-in flex size-16 items-center justify-center rounded-full",
             status.ready
-              ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-500"
-              : "bg-amber-500/15 text-amber-600 dark:text-amber-500",
+              ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-500"
+              : "bg-amber-500/15 text-amber-700 dark:text-amber-500",
           )}
         >
           {status.ready ? (
@@ -86,7 +86,7 @@ export function FinishScreen({
             return (
               <Card key={step.id} className="border-amber-500/30 bg-amber-500/[0.06]">
                 <CardContent className="flex items-center gap-3">
-                  <Icon className="size-4 shrink-0 text-amber-600 dark:text-amber-500" />
+                  <Icon className="size-4 shrink-0 text-amber-700 dark:text-amber-500" />
                   <span className="min-w-0 flex-1 text-sm">{meta.title}</span>
                   <Button
                     type="button"

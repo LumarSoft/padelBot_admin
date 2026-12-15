@@ -138,7 +138,7 @@ export function LeadCard({ lead }: LeadCardProps) {
               className={cn(
                 "text-xs",
                 waitingHours >= 24
-                  ? "font-medium text-amber-600 dark:text-amber-400"
+                  ? "font-medium text-amber-700 dark:text-amber-400"
                   : "text-muted-foreground",
               )}
             >
@@ -292,7 +292,7 @@ function Field({
       <p
         className={cn(
           "text-sm",
-          tone === "warning" && "text-amber-600 dark:text-amber-400",
+          tone === "warning" && "text-amber-700 dark:text-amber-400",
         )}
       >
         {value}

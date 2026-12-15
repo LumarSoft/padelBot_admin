@@ -143,7 +143,7 @@ export function GlobalSearch() {
       ref={containerRef}
       className={cn(
         "relative hidden md:block transition-[width] duration-300",
-        isActive ? "w-72" : "w-56",
+        isActive ? "w-52 lg:w-72" : "w-36 lg:w-56",
       )}
       style={{ transitionTimingFunction: "cubic-bezier(0.34, 1.35, 0.64, 1)" }}
     >

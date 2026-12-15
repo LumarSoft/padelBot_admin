@@ -89,10 +89,10 @@ function CardHeader({
   meta?: React.ReactNode;
 }) {
   const toneClass = {
-    brand: "bg-brand/15 text-brand",
-    amber: "bg-amber-500/15 text-amber-600 dark:text-amber-400",
+    brand: "bg-brand/15 text-blue-800 dark:text-brand",
+    amber: "bg-amber-500/15 text-amber-700 dark:text-amber-400",
     muted: "bg-muted text-muted-foreground",
-    emerald: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
+    emerald: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
   }[tone];
 
   return (
@@ -271,7 +271,7 @@ export function ReserveCellForm({
         badge={
           freed ? (
             <>
-              <span className="shrink-0 rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
+              <span className="shrink-0 rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-400">
                 {fijoDeclined ? "Fijo no viene" : "Liberado"}
               </span>
               <StatusWhy entry={fijoDeclined ? "fijo-no-viene-estado" : "liberado"} />
@@ -444,7 +444,7 @@ export function BookingActions({
             <>
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Seña paga</span>
-                <span className="flex items-center gap-1 font-medium text-emerald-600 dark:text-emerald-400">
+                <span className="flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400">
                   <Check className="size-3" />
                   {formatPrice(depositPaid)}
                 </span>
@@ -601,7 +601,7 @@ export function PendingActions({ booking, onDone }: { booking: Booking; onDone: 
         badge={
           <>
             {/* Same words as the agenda cell: a receipt to review reads "Revisar pago". */}
-            <span className="shrink-0 rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-400">
+            <span className="shrink-0 rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-700 dark:text-amber-400">
               {booking.hasReceipt ? "Revisar pago" : "Esperando pago"}
             </span>
             <StatusWhy entry={booking.hasReceipt ? "revisar-pago" : "esperando-pago"} />
@@ -625,7 +625,7 @@ export function PendingActions({ booking, onDone }: { booking: Booking; onDone: 
                 "font-medium tabular-nums",
                 countdown.expired
                   ? "text-destructive"
-                  : "text-amber-600 dark:text-amber-400",
+                  : "text-amber-700 dark:text-amber-400",
               )}
             >
               {countdown.label}

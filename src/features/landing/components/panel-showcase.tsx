@@ -91,9 +91,9 @@ const CELL_STYLE: Record<Exclude<CellKind, "live">, string> = {
   pending: "bg-ball/12 text-ball ring-1 ring-inset ring-ball/50",
   fixed:
     "bg-court-deep text-chalk/90 bg-[repeating-linear-gradient(135deg,transparent_0_6px,rgb(255_255_255/0.06)_6px_12px)]",
-  free: "text-fog/40 border border-dashed border-chalk/15",
+  free: "text-fog/80 border border-dashed border-chalk/15",
   blocked:
-    "text-fog/50 bg-[repeating-linear-gradient(135deg,rgb(255_255_255/0.04)_0_4px,transparent_4px_8px)]",
+    "text-fog/80 bg-[repeating-linear-gradient(135deg,rgb(255_255_255/0.04)_0_4px,transparent_4px_8px)]",
 };
 
 const CELL_CAPTION: Record<Exclude<CellKind, "live">, string> = {
@@ -138,7 +138,7 @@ function CellBody({
       )}
     >
       {label && <span className="truncate font-semibold">{label}</span>}
-      <span className="truncate text-[10px] opacity-75">{CELL_CAPTION[kind]}</span>
+      <span className="truncate text-[10px] opacity-90">{CELL_CAPTION[kind]}</span>
     </div>
   );
 }

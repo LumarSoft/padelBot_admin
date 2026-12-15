@@ -52,7 +52,7 @@ function MessagePreview({ leadHours }: { leadHours: number }) {
           Hola Juan Pérez 👋 Tenés tu turno fijo {day} a las 19:00 en Cancha 1. ¿Venís?
         </p>
         <p className="mt-2">Tocá una opción así el club sabe si te espera o si libera la cancha.</p>
-        <p className="mt-1.5 text-[11px] text-[#667781] dark:text-[#8696a0]">
+        <p className="mt-1.5 text-[11px] text-[#5b6b74] dark:text-[#8696a0]">
           Si no podés, solo se libera esa fecha. Tu fijo sigue.
         </p>
       </div>

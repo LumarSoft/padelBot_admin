@@ -201,7 +201,7 @@ export function AgendaGrid({
                 <div
                   className={cn(
                     "bg-muted/30 text-muted-foreground sticky left-0 z-[1] flex items-center justify-end border-r px-2 py-1.5 text-xs tabular-nums",
-                    isCurrent && "bg-brand/5 text-brand font-semibold",
+                    isCurrent && "bg-brand/5 text-blue-700 dark:text-brand font-semibold",
                   )}
                 >
                   {band.start}

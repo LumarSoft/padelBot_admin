@@ -22,7 +22,7 @@ export function FirstDayList({
         return (
           <li key={task.id} className="flex min-h-8 items-center gap-2.5 text-sm">
             {done ? (
-              <Check className="animate-scale-in size-4 shrink-0 text-emerald-600 dark:text-emerald-500" />
+              <Check className="animate-scale-in size-4 shrink-0 text-emerald-700 dark:text-emerald-500" />
             ) : (
               <CircleDashed className="text-muted-foreground size-4 shrink-0" />
             )}

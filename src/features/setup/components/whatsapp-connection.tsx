@@ -96,7 +96,7 @@ export function WhatsAppConnection() {
         <>
           <Card>
             <CardContent className="flex items-center gap-3">
-              <CheckCircle2 className="animate-scale-in size-5 shrink-0 text-emerald-600 dark:text-emerald-500" />
+              <CheckCircle2 className="animate-scale-in size-5 shrink-0 text-emerald-700 dark:text-emerald-500" />
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium">
                   Línea conectada · {activeLine.displayPhone}

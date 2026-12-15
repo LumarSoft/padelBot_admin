@@ -410,7 +410,7 @@ function NewsItem({
       <div className="flex items-baseline gap-2">
         <p className="min-w-0 flex-1 text-sm font-medium text-pretty">{entry.title}</p>
         {fresh && (
-          <span className="bg-brand/15 text-brand shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium">
+          <span className="bg-brand/15 text-blue-800 dark:text-brand shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium">
             Nuevo
           </span>
         )}
@@ -421,7 +421,7 @@ function NewsItem({
       <p className="text-muted-foreground text-xs text-pretty">{entry.line}</p>
       <div>
         {alreadyOn ? (
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-500">
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-500">
             <Check className="size-3.5" />
             Ya la tenés activada
           </span>

@@ -88,7 +88,7 @@ export function ConversationThread({ conversation, onBack }: Props) {
           </button>
 
           {needsAdvisor && (
-            <span className="hidden h-7 shrink-0 items-center gap-1 rounded-full bg-amber-500 px-2.5 text-xs font-semibold text-white lg:flex">
+            <span className="hidden h-7 shrink-0 items-center gap-1 rounded-full bg-amber-500 px-2.5 text-xs font-semibold text-amber-950 lg:flex">
               <Headset className="size-3.5" />
               Pide asesor
             </span>

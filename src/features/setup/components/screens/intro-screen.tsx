@@ -57,7 +57,7 @@ export function IntroScreen({
                 className={cn(
                   "size-4 shrink-0",
                   state?.done
-                    ? "text-emerald-600 dark:text-emerald-500"
+                    ? "text-emerald-700 dark:text-emerald-500"
                     : "text-muted-foreground",
                 )}
               />

@@ -76,7 +76,7 @@ export function FijoBadge({ booking }: { booking: Booking }) {
     );
   }
   return (
-    <span className="bg-brand/15 text-brand inline-flex items-center gap-0.5 rounded px-1 text-[9px] font-medium">
+    <span className="bg-brand/15 text-blue-800 dark:text-brand inline-flex items-center gap-0.5 rounded px-1 text-[9px] font-medium">
       <Repeat className="size-2.5" />
       Fijo
     </span>

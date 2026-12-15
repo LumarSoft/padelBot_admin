@@ -170,7 +170,7 @@ function Row({
     <p
       className={
         tone === "amber"
-          ? "flex items-center gap-3 py-1.5 text-[15px] text-amber-600 dark:text-amber-400"
+          ? "flex items-center gap-3 py-1.5 text-[15px] text-amber-700 dark:text-amber-400"
           : "text-wa-text flex items-center gap-3 py-1.5 text-[15px]"
       }
     >

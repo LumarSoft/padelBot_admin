@@ -86,7 +86,7 @@ export function DateRangePicker({
                     className={cn(
                       "rounded-lg px-3 py-2 text-left text-xs transition-colors",
                       active
-                        ? "bg-brand/15 text-brand font-semibold"
+                        ? "bg-brand/15 text-blue-800 dark:text-brand font-semibold"
                         : "hover:bg-muted/60 text-muted-foreground hover:text-foreground",
                     )}
                   >

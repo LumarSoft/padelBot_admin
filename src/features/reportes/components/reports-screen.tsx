@@ -70,7 +70,7 @@ const CHANNELS = [
     label: "Efectivo",
     barClass: "bg-emerald-500/70",
     dotClass: "bg-emerald-500",
-    textClass: "text-emerald-600 dark:text-emerald-400",
+    textClass: "text-emerald-700 dark:text-emerald-400",
     icon: Banknote,
   },
   {
@@ -79,7 +79,7 @@ const CHANNELS = [
     label: "QR",
     barClass: "bg-amber-500/70",
     dotClass: "bg-amber-500",
-    textClass: "text-amber-600 dark:text-amber-400",
+    textClass: "text-amber-700 dark:text-amber-400",
     icon: QrCode,
   },
 ];
@@ -199,7 +199,7 @@ function KpiCards({ revenue }: { revenue: RevenueReport }) {
 
   const trendClass =
     trend?.direction === "up"
-      ? "text-emerald-600 dark:text-emerald-400"
+      ? "text-emerald-700 dark:text-emerald-400"
       : trend?.direction === "down"
         ? "text-destructive"
         : "text-muted-foreground";
@@ -250,7 +250,7 @@ function KpiCards({ revenue }: { revenue: RevenueReport }) {
       subClass: "text-muted-foreground",
       icon: Banknote,
       iconBg: "bg-emerald-500/10",
-      iconText: "text-emerald-600 dark:text-emerald-400",
+      iconText: "text-emerald-700 dark:text-emerald-400",
     },
   ];
 
@@ -521,12 +521,12 @@ function OccupancyInsights({ report }: { report: OccupancyReport }) {
       <div className="flex flex-col gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/[0.06] px-4 py-3">
         <div className="flex items-center gap-2">
           <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15">
-            <TrendingUp className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+            <TrendingUp className="size-3.5 text-emerald-700 dark:text-emerald-400" />
           </div>
           <p className="text-sm font-medium">Franja más demandada</p>
         </div>
         <div>
-          <p className="text-3xl font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">
+          <p className="text-3xl font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
             {insights.best.pct}%
           </p>
           <p className="text-muted-foreground mt-0.5 text-sm">
@@ -541,12 +541,12 @@ function OccupancyInsights({ report }: { report: OccupancyReport }) {
       <div className="flex flex-col gap-3 rounded-xl border border-amber-500/30 bg-amber-500/[0.06] px-4 py-3">
         <div className="flex items-center gap-2">
           <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-amber-500/15">
-            <Zap className="size-3.5 text-amber-600 dark:text-amber-400" />
+            <Zap className="size-3.5 text-amber-700 dark:text-amber-400" />
           </div>
           <p className="text-sm font-medium">Franja con menor ocupación</p>
         </div>
         <div>
-          <p className="text-3xl font-semibold tabular-nums text-amber-600 dark:text-amber-400">
+          <p className="text-3xl font-semibold tabular-nums text-amber-700 dark:text-amber-400">
             {insights.worst.pct}%
           </p>
           <p className="text-muted-foreground mt-0.5 text-sm">
@@ -594,8 +594,8 @@ function OccupancyInsights({ report }: { report: OccupancyReport }) {
 // ── Occupancy heatmap ─────────────────────────────────────────────────────────
 
 function heatColor(pct: number): string {
-  if (pct >= 80) return "bg-emerald-600 text-white";
-  if (pct >= 60) return "bg-emerald-500/80 text-white";
+  if (pct >= 80) return "bg-emerald-700 text-white";
+  if (pct >= 60) return "bg-emerald-500/80 text-emerald-950";
   if (pct >= 40) return "bg-emerald-400/60";
   if (pct >= 20) return "bg-emerald-300/40";
   if (pct > 0) return "bg-emerald-200/30";
@@ -608,7 +608,12 @@ function OccupancyHeatmap({ report }: { report: OccupancyReport }) {
   );
 
   return (
-    <div className="overflow-x-auto">
+    <div
+      className="focus-visible:ring-ring/50 overflow-x-auto rounded-lg outline-none focus-visible:ring-[3px]"
+      role="region"
+      aria-label="Mapa de calor de ocupación"
+      tabIndex={0}
+    >
       <div
         className="grid min-w-max gap-1"
         style={{
@@ -668,8 +673,8 @@ function RevenueTable({ revenue }: { revenue: RevenueReport }) {
             <th className="px-3 py-2 text-left font-medium">Día</th>
             <th className="px-3 py-2 text-right font-medium">Turnos</th>
             <th className="px-3 py-2 text-right font-medium text-brand">Señas</th>
-            <th className="px-3 py-2 text-right font-medium text-emerald-600 dark:text-emerald-400">Efec.</th>
-            <th className="px-3 py-2 text-right font-medium text-amber-600 dark:text-amber-400">QR</th>
+            <th className="px-3 py-2 text-right font-medium text-emerald-700 dark:text-emerald-400">Efec.</th>
+            <th className="px-3 py-2 text-right font-medium text-amber-700 dark:text-amber-400">QR</th>
             <th className="px-3 py-2 text-right font-medium">Total</th>
             <th
               className="border-l px-3 py-2 text-right font-medium text-violet-600 dark:text-violet-400"
@@ -689,10 +694,10 @@ function RevenueTable({ revenue }: { revenue: RevenueReport }) {
                 <td className="text-brand px-3 py-1.5 text-right tabular-nums">
                   {day.depositCents > 0 ? formatPrice(day.depositCents) : "—"}
                 </td>
-                <td className="px-3 py-1.5 text-right tabular-nums text-emerald-600 dark:text-emerald-400">
+                <td className="px-3 py-1.5 text-right tabular-nums text-emerald-700 dark:text-emerald-400">
                   {day.cashCents > 0 ? formatPrice(day.cashCents) : "—"}
                 </td>
-                <td className="px-3 py-1.5 text-right tabular-nums text-amber-600 dark:text-amber-400">
+                <td className="px-3 py-1.5 text-right tabular-nums text-amber-700 dark:text-amber-400">
                   {day.qrCents > 0 ? formatPrice(day.qrCents) : "—"}
                 </td>
                 <td className="px-3 py-1.5 text-right font-semibold tabular-nums">
@@ -710,8 +715,8 @@ function RevenueTable({ revenue }: { revenue: RevenueReport }) {
             <td className="px-3 py-2 text-muted-foreground">TOTAL</td>
             <td className="px-3 py-2 text-right tabular-nums">{revenue.totalBookings}</td>
             <td className="text-brand px-3 py-2 text-right tabular-nums">{formatPrice(revenue.totalDepositCents)}</td>
-            <td className="px-3 py-2 text-right tabular-nums text-emerald-600 dark:text-emerald-400">{formatPrice(revenue.totalCashCents)}</td>
-            <td className="px-3 py-2 text-right tabular-nums text-amber-600 dark:text-amber-400">{formatPrice(revenue.totalQrCents)}</td>
+            <td className="px-3 py-2 text-right tabular-nums text-emerald-700 dark:text-emerald-400">{formatPrice(revenue.totalCashCents)}</td>
+            <td className="px-3 py-2 text-right tabular-nums text-amber-700 dark:text-amber-400">{formatPrice(revenue.totalQrCents)}</td>
             <td className="px-3 py-2 text-right tabular-nums">{formatPrice(rangeTotal(revenue))}</td>
             <td className="border-l px-3 py-2 text-right tabular-nums text-violet-600 dark:text-violet-400">{formatPrice(revenue.totalProductsCents)}</td>
           </tr>
@@ -861,7 +866,7 @@ export function ReportsScreen() {
             </p>
           </div>
           <Select value={weeks} onValueChange={(v) => setWeeks(v ?? "4")}>
-            <SelectTrigger className="w-40">
+            <SelectTrigger className="w-40" aria-label="Período de la ocupación">
               <SelectValue>{(v) => `Últimas ${v} semanas`}</SelectValue>
             </SelectTrigger>
             <SelectContent>

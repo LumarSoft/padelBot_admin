@@ -305,7 +305,7 @@ function Metric({
       <p
         className={cn(
           "text-sm font-semibold tabular-nums",
-          tone === "warning" && "text-amber-600 dark:text-amber-400",
+          tone === "warning" && "text-amber-700 dark:text-amber-400",
           tone === "danger" && "text-red-600 dark:text-red-400",
         )}
       >

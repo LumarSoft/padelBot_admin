@@ -225,7 +225,7 @@ export function AuditActivity({ from, to, sessions = false }: { from: string; to
         />
       ) : (
         <>
-          <div className={cn("overflow-x-auto rounded-xl border transition-opacity", query.isPlaceholderData && "opacity-60")}>
+          <div className={cn("relative overflow-x-auto rounded-xl border transition-opacity", query.isPlaceholderData && "opacity-60")}>
             <table className="w-full text-sm" data-help="auditoria-lista">
               <thead className="bg-muted/50 text-muted-foreground text-xs">
                 <tr>

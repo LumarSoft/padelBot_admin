@@ -157,7 +157,12 @@ export function FixedSlotsSection() {
             </CardContent>
           </Card>
 
-          <div className="overflow-x-auto rounded-xl border">
+          <div
+            className="focus-visible:ring-ring/50 relative overflow-x-auto rounded-xl border outline-none focus-visible:ring-[3px]"
+            role="region"
+            aria-label="Detalle por turno fijo"
+            tabIndex={0}
+          >
             <table className="w-full text-sm">
               <caption className="sr-only">Detalle por turno fijo</caption>
               <thead className="bg-muted/50 text-muted-foreground text-xs">

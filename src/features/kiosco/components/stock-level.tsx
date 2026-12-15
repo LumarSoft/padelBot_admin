@@ -39,7 +39,7 @@ export function StockLevel({
           out
             ? "text-destructive"
             : low
-              ? "text-amber-600 dark:text-amber-400"
+              ? "text-amber-700 dark:text-amber-400"
               : "text-foreground",
         )}
       >

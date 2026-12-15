@@ -107,7 +107,7 @@ export function BookingsList() {
             <div className="flex flex-col gap-1.5">
               <span className="text-muted-foreground text-xs font-medium">Cancha</span>
               <Select value={courtId} onValueChange={(v) => setCourtId(v ?? "")}>
-                <SelectTrigger className="w-44">
+                <SelectTrigger className="w-44" aria-label="Cancha">
                   <SelectValue>
                     {(v) =>
                       !v || v === ""
@@ -133,7 +133,7 @@ export function BookingsList() {
               value={statusFilter}
               onValueChange={(v) => setStatusFilter((v ?? "") as BookingStatus | "")}
             >
-              <SelectTrigger className="w-40">
+              <SelectTrigger className="w-40" aria-label="Estado">
                 <SelectValue>
                   {(v) => {
                     if (!v || v === "") return "Todos";
@@ -225,7 +225,7 @@ export function BookingsList() {
                         )}
                       </span>
                       {booking.settledAt && (
-                        <span className="mt-0.5 block text-xs font-medium text-emerald-600">
+                        <span className="mt-0.5 block text-xs font-medium text-emerald-700 dark:text-emerald-400">
                           cuenta completa ✓
                         </span>
                       )}

@@ -319,7 +319,7 @@ function ChatListItem({
               <UserCog className="text-wa-muted size-4" aria-label="Lo atiende una persona" />
             )}
             {conversation.needsAdvisor ? (
-              <span className="flex h-5 items-center gap-1 rounded-full bg-amber-500 px-2 text-[11px] font-semibold text-white">
+              <span className="flex h-5 items-center gap-1 rounded-full bg-amber-500 px-2 text-[11px] font-semibold text-amber-950">
                 <Headset className="size-3" />
                 Asesor
               </span>

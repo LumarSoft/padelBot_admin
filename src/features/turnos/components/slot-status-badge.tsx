@@ -5,11 +5,11 @@ import type { SlotStatus } from "@/types/api/turnos";
 const CONFIG: Record<SlotStatus, { label: string; className: string }> = {
   AVAILABLE: {
     label: "Disponible",
-    className: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
+    className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
   },
   BOOKED: {
     label: "Reservado",
-    className: "bg-brand/15 text-brand",
+    className: "bg-brand/15 text-blue-800 dark:text-brand",
   },
   BLOCKED: {
     label: "Bloqueado",

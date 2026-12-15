@@ -161,7 +161,7 @@ export function FlapBoard({ className }: { className?: string }) {
               <WhatsAppIcon className="size-4" />
             </span>
             <span className="min-w-0 leading-tight">
-              <span className="text-ink/55 block text-[11px] font-medium">
+              <span className="text-ink/70 block text-[11px] font-medium">
                 {message.from} · WhatsApp · {clock}
               </span>
               <span className="block text-sm font-medium">{message.text}</span>
@@ -190,7 +190,7 @@ export function FlapBoard({ className }: { className?: string }) {
               style={{ width: `${tilesWidthEm(column.chars)}em` }}
               className="shrink-0"
             >
-              <span className="text-fog/60 font-mono text-[0.58em] tracking-[0.16em]">
+              <span className="text-fog/80 font-mono text-[0.58em] tracking-[0.16em]">
                 {column.label}
               </span>
             </span>
