@@ -215,13 +215,13 @@ export const TRACE: readonly TraceRow[] = [
   },
 ];
 
-/** Act 5: the automated run the document reports (tabla 48 and tabla 84). */
+/** Act 5: the automated run the document reports (tabla 63 and tabla 105). */
 export const TEST_RUN = {
-  date: "15/12/2026",
-  total: 629,
+  date: "16/12/2026",
+  total: 633,
   suites: 81,
-  /** Tabla 84: suites that protect the booking and its seña. */
-  core: 77,
+  /** Tabla 105: suites that protect the booking and its seña. */
+  core: 81,
   /** Turno fijo (9), lista de espera (10) and auditoría (21). */
   second: 40,
 };
