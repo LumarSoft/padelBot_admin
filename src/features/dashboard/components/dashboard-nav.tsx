@@ -12,6 +12,7 @@ import {
   LayoutDashboard,
   Lightbulb,
   Loader2,
+  Presentation,
   ShoppingBasket,
   Trophy,
   UserRound,
@@ -52,6 +53,9 @@ const STAFF_NAV: NavItem[] = [
 const GTP_NAV: NavItem[] = [
   { href: "/panel/mejoras", label: "Mejoras", icon: Lightbulb },
 ];
+
+/** The guided presentation: the sales demo's owner only (see `features/recorrido`). */
+const TOUR_ITEM: NavItem = { href: "/recorrido", label: "Recorrido", icon: Presentation };
 
 const ADMIN_NAV: NavItem[] = [
   { href: "/panel/reportes", label: "Reportes", icon: BarChart3 },
@@ -196,9 +200,11 @@ function SectionLabel({ children, collapsed, first = false }: {
 
 export function DashboardNav({
   collapsed = false,
+  showTour = false,
 }: {
   /** Icons-only rail (desktop sidebar contracted); labels move to tooltips. */
   collapsed?: boolean;
+  showTour?: boolean;
 }) {
   const pathname = usePathname();
   const role = useAuthStore((state) => state.user?.role);
@@ -255,6 +261,7 @@ export function DashboardNav({
 
       <SectionLabel collapsed={collapsed}>GTP</SectionLabel>
       {GTP_NAV.map(link)}
+      {showTour && link(TOUR_ITEM)}
     </nav>
   );
 }

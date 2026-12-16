@@ -1,0 +1,86 @@
+/* The presentation's own motion. Everything here is decoration over a state that is already
+   on screen: with reduced motion, or paused, nothing is lost. */
+
+.recorrido .tour-pop {
+  animation: tour-pop 0.45s var(--ease-spring) both;
+}
+
+.recorrido .tour-ask {
+  animation: tour-ask 1.4s ease-in-out infinite;
+}
+
+.recorrido .tour-sweep {
+  transform-origin: center;
+  animation: tour-sweep 2.4s linear infinite;
+}
+
+.recorrido .tour-flow {
+  stroke-dasharray: 6 7;
+  animation: tour-flow 0.9s linear infinite;
+}
+
+.recorrido .tour-typing > span {
+  animation: tour-typing 1s ease-in-out infinite;
+}
+
+.recorrido .tour-typing > span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.recorrido .tour-typing > span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.recorrido .tour-dot {
+  animation: tour-dot 0.35s ease-out both;
+}
+
+.recorrido[data-paused="true"] * {
+  animation-play-state: paused !important;
+}
+
+@keyframes tour-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+
+@keyframes tour-ask {
+  50% {
+    background-color: color-mix(in oklch, var(--color-ball) 26%, transparent);
+  }
+}
+
+@keyframes tour-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tour-flow {
+  to {
+    stroke-dashoffset: -13;
+  }
+}
+
+@keyframes tour-typing {
+  30% {
+    opacity: 0.35;
+    transform: translateY(-0.18rem);
+  }
+}
+
+@keyframes tour-dot {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recorrido * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
