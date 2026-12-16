@@ -183,7 +183,7 @@ function DataModel() {
   );
 }
 
-const DOT_COLUMNS = 37;
+const DOT_COLUMNS = 38;
 
 function Tests() {
   const groups = [
