@@ -101,7 +101,7 @@ export const BOOKING_CHAT: readonly ChatMessage[][] = [
     ),
     player("dale"),
     bot(
-      "⏳ *Reserva pre-confirmada — falta el pago*\n\n💰 Importe: *$10.500,00*\n" +
+      "⏳ *Reserva pre-confirmada — falta el pago*\n\n💰 Importe: *$10.500*\n" +
         `🏦 Alias: *${ALIAS}*\n\n⏰ Tenés *30 minutos*.`,
     ),
   ],
@@ -122,7 +122,7 @@ export const DUEL_SUMMARY = bot(
 export const DUEL_WON = [
   player("dale"),
   bot(
-    "⏳ *Reserva pre-confirmada — falta el pago*\n\n💰 Importe: *$10.500,00*\n⏰ Tenés *30 minutos*.",
+    "⏳ *Reserva pre-confirmada — falta el pago*\n\n💰 Importe: *$10.500*\n⏰ Tenés *30 minutos*.",
   ),
 ];
 export const DUEL_LOST = [
@@ -160,7 +160,7 @@ export const offerText = (who: string): ChatMessage =>
 export const FIRST_YES = [
   player("sí!!"),
   bot(
-    "⏳ *Reserva pre-confirmada — falta el pago*\n\n💰 Importe: *$10.500,00*\n⏰ Tenés *30 minutos*.",
+    "⏳ *Reserva pre-confirmada — falta el pago*\n\n💰 Importe: *$10.500*\n⏰ Tenés *30 minutos*.",
   ),
   bot("✅ *¡Reserva confirmada!*\n\n📅 14/01 · 20:00–21:30\n🎾 Cancha 2 · Panorámica"),
 ];

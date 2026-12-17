@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Check, Database, X } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { BellRing, Check, Database, ScanText, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BoardCell } from "@/features/recorrido/components/board";
 import { Chat, PhoneFrame } from "@/features/recorrido/components/phone";
@@ -19,7 +19,6 @@ import {
   DUEL_LOST,
   DUEL_SUMMARY,
   DUEL_WON,
-  type CellState,
   type ChatMessage,
 } from "@/features/recorrido/lib/story";
 
@@ -110,123 +109,216 @@ function Hold() {
   );
 }
 
-/** A booking waiting for its money: the cents are what tells it apart. */
+/** A booking waiting for its money, with whatever tells who is expected to pay it. */
 function DepositCard({
   court,
   who,
-  cents,
-  state = "pending",
+  proof,
+  confirmed,
 }: {
   court: string;
   who: string;
-  cents: string;
-  state?: CellState;
+  /** How its transfer was recognized; shown once it is confirmed. */
+  proof: string;
+  confirmed: boolean;
 }) {
   return (
     <div
       className={cn(
         "flex items-center justify-between gap-5 rounded-2xl px-6 py-5 ring-2 transition-colors duration-500",
-        state === "confirmed" ? "bg-turf text-ink ring-turf" : "bg-ink-raised ring-ball/70",
+        confirmed ? "bg-turf text-ink ring-turf" : "bg-ink-raised ring-ball/70",
       )}
     >
       <span className="leading-tight">
-        <span className="block text-[1.5rem] font-semibold">{who}</span>
-        <span className={cn("block text-[1.15rem] whitespace-nowrap", state === "confirmed" ? "text-ink" : "text-fog")}>
-          {court} · 21:30
+        <span className="block text-[1.5rem] font-semibold">
+          {who} · {court}
+        </span>
+        <span className={cn("block text-[1.15rem]", confirmed ? "text-ink" : "text-fog")}>
+          {confirmed ? proof : "Esperando la seña"}
         </span>
       </span>
-      <span className="font-display ml-auto text-[3.1rem] leading-none font-extrabold tabular-nums">
-        $10.500,
-        <span className={state === "confirmed" ? "text-ink" : "text-ball"}>{cents}</span>
+      {confirmed && <Check aria-hidden className="size-9 shrink-0" strokeWidth={3} />}
+    </div>
+  );
+}
+
+/** What MercadoPago tells about a movement of the club's account. */
+function Movement({ who, data, match }: { who: string; data: string; match: boolean }) {
+  return (
+    <li className="animate-fade-up flex items-center justify-between gap-4">
+      <span className="leading-tight">
+        <span className="block text-[1.3rem] font-semibold">{who}</span>
+        <span
+          className={cn(
+            "block text-[1.15rem] transition-colors duration-500",
+            match ? "text-turf font-semibold" : "text-fog",
+          )}
+        >
+          {data}
+        </span>
       </span>
-      {state === "confirmed" && <Check aria-hidden className="size-9 shrink-0" strokeWidth={3} />}
-    </div>
+      <span className="font-display text-[2.4rem] leading-none font-extrabold tabular-nums">$10.500</span>
+    </li>
   );
 }
 
-function Cents() {
-  const beats = useBeats([350, 700]);
+function Channel({
+  number,
+  title,
+  children,
+  icon,
+}: {
+  number: 1 | 2;
+  title: string;
+  children: ReactNode;
+  icon: ReactNode;
+}) {
   return (
-    <div className="grid grid-cols-[1fr_1.15fr] items-center gap-14">
-      <div className="flex flex-col gap-5">
-        <Headline>
-          Dos señas iguales. <Accent>Los centavos dicen de quién es cada una.</Accent>
-        </Headline>
-        <Lead>Si el importe ya está en uso, el sistema asigna otro.</Lead>
-      </div>
-      <div className="flex flex-col gap-4">
-        {beats > 0 && (
-          <div className="animate-fade-up">
-            <DepositCard who="Marce" court="Cancha 1" cents="00" />
-          </div>
-        )}
-        {beats > 1 && (
-          <div className="animate-fade-up">
-            <DepositCard who="Nico" court="Cancha 2" cents="01" />
-          </div>
-        )}
-      </div>
-    </div>
+    <li className="bg-ink-raised ring-chalk/12 flex items-center gap-5 rounded-2xl px-5 py-4 ring-1">
+      <span className="text-ball flex size-[4.2rem] shrink-0 items-center justify-center">{icon}</span>
+      <span className="leading-snug">
+        <span className="block text-[1.45rem] font-semibold">
+          {number}. {title}
+        </span>
+        <span className="text-fog block text-[1.15rem]">{children}</span>
+      </span>
+    </li>
   );
 }
 
-const MOVEMENTS = [
-  { amount: "$18.200,00", note: "Otro cobro: no es una seña", match: false },
-  { amount: "$10.500,01", note: "Es la seña de Nico", match: true },
-  { amount: "$10.500,00", note: "Es la seña de Marce", match: true },
-];
-const RECONCILE_BEATS = [900, 900, 1100];
+const ARRIVAL_BEATS = [900, 1300, 1100];
 
-function Reconcile({ beats }: { beats: number }) {
+/**
+ * How the system finds out: MercadoPago's webhook first, then its own query. Plain transfers
+ * raise no webhook, so they show up in the query; the DNI says whose seña it is.
+ */
+function Arrival({ beats }: { beats: number }) {
+  const confirmed = beats > 2;
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-7">
       <Headline>
-        Cada 20 segundos mira la cuenta del club
-        <br />
-        <Accent>y confirma solo.</Accent>
+        ¿Llegó la seña? <Accent>Lo averigua solo, por dos vías.</Accent>
       </Headline>
-      <div className="grid grid-cols-[13rem_1fr_1.15fr] items-center gap-8">
-        <div className="relative size-[13rem]">
-          <svg viewBox="0 0 100 100" aria-hidden className="size-full">
-            <circle cx="50" cy="50" r="46" fill="none" strokeWidth="5" className="stroke-chalk/12" />
-            <g className="tour-sweep">
-              <path
-                d="M50 4 A46 46 0 0 1 96 50"
-                fill="none"
-                strokeWidth="5"
-                strokeLinecap="round"
-                className="stroke-ball"
-              />
-            </g>
-          </svg>
-          <p className="absolute inset-0 flex flex-col items-center justify-center leading-none">
-            <span className="font-display text-[4.4rem] font-extrabold">20 s</span>
-            <span className="text-fog mt-1 text-[1.1rem]">cada consulta</span>
-          </p>
-        </div>
-
-        <Panel className="h-[15rem] p-5">
-          <p className="text-fog pb-3 text-[1.1rem]">MercadoPago del club · entradas</p>
-          <ul className="flex flex-col gap-2.5">
-            {MOVEMENTS.slice(0, beats).map((movement) => (
-              <li
-                key={movement.amount}
-                className="animate-fade-up flex items-center justify-between gap-3 text-[1.15rem]"
+      <div className="grid grid-cols-[1.12fr_1fr] items-stretch gap-8">
+        <ol className="flex flex-col gap-4">
+          <Channel
+            number={1}
+            title="MercadoPago avisa"
+            icon={<BellRing aria-hidden className="size-11" strokeWidth={2} />}
+          >
+            Webhook: se valida la firma y se pide el detalle del pago.
+          </Channel>
+          {beats > 0 && (
+            <div className="animate-fade-up contents">
+              <Channel
+                number={2}
+                title="El sistema consulta la cuenta"
+                icon={
+                  <span className="relative flex size-full items-center justify-center">
+                    <svg viewBox="0 0 100 100" aria-hidden className="absolute inset-0 size-full">
+                      <circle cx="50" cy="50" r="45" fill="none" strokeWidth="7" className="stroke-chalk/12" />
+                      <g className="tour-sweep">
+                        <path
+                          d="M50 5 A45 45 0 0 1 95 50"
+                          fill="none"
+                          strokeWidth="7"
+                          strokeLinecap="round"
+                          className="stroke-ball"
+                        />
+                      </g>
+                    </svg>
+                    <span className="font-display text-chalk text-[1.5rem] font-extrabold">20 s</span>
+                  </span>
+                }
               >
-                <span className="font-mono text-[1.3rem] font-semibold tabular-nums">
-                  {movement.amount}
-                </span>
-                <span className={movement.match ? "text-turf font-semibold" : "text-fog"}>
-                  {movement.note}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Panel>
+                Cada 20 segundos. Encuentra las transferencias que no generan aviso.
+              </Channel>
+            </div>
+          )}
+        </ol>
 
         <div className="flex flex-col gap-4">
-          <DepositCard who="Marce" court="Cancha 1" cents="00" state={beats > 2 ? "confirmed" : "pending"} />
-          <DepositCard who="Nico" court="Cancha 2" cents="01" state={beats > 1 ? "confirmed" : "pending"} />
+          <Panel className="flex-1 px-6 py-5">
+            <p className="text-fog pb-3 text-[1.1rem]">MercadoPago del club · entradas</p>
+            <ul>
+              {beats > 1 && <Movement who="Marce" data="DNI terminado en 412" match={confirmed} />}
+            </ul>
+          </Panel>
+          <DepositCard
+            who="Marce"
+            court="Cancha 1"
+            proof="El DNI es el de la reserva"
+            confirmed={confirmed}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ReceiptRow({ label, value, read }: { label: string; value: string; read: boolean }) {
+  return (
+    <p
+      className={cn(
+        "mt-1 flex items-baseline justify-between gap-3 rounded-md px-2 py-1 transition-colors duration-500",
+        read && "bg-ball",
+      )}
+    >
+      <span className="text-[0.95rem] text-[#54656f]">{label}</span>
+      <span className="text-[1.1rem] font-semibold whitespace-nowrap">{value}</span>
+    </p>
+  );
+}
+
+const RECEIPT_BEATS = [900, 1300, 1200];
+const OPERATION = "1184027750";
+
+/** Someone else paid: the receipt photo, read by the model, says which movement is the one. */
+function Receipt({ beats }: { beats: number }) {
+  const read = beats > 0;
+  const confirmed = beats > 2;
+  return (
+    <div className="flex flex-col gap-7">
+      <Headline>
+        ¿Pagó otra persona? <Accent>La IA lee el comprobante.</Accent>
+      </Headline>
+      <div className="grid grid-cols-[19rem_1fr_1.12fr] items-center gap-8">
+        <div className="rotate-[-1.5deg] rounded-xl bg-white px-4 py-4 text-[#111b21] shadow-[0_1.5rem_3rem_-1rem_rgb(0_0_0/0.8)]">
+          <p className="px-2 text-[0.95rem] text-[#54656f]">La foto que manda Nico</p>
+          <p className="px-2 pb-2 text-[1.35rem] font-semibold">Transferencia enviada</p>
+          <ReceiptRow label="Importe" value="$10.500" read={read} />
+          <ReceiptRow label="De" value="Ana" read={false} />
+          <ReceiptRow label="DNI" value="termina en 907" read={read} />
+          <ReceiptRow label="Operación" value={OPERATION} read={read} />
+        </div>
+
+        <div className="flex flex-col gap-4">
+          <p className="flex items-center gap-3 text-[1.45rem] font-semibold">
+            <ScanText aria-hidden className="text-ball size-9 shrink-0" strokeWidth={2} />
+            Lee quién pagó y el número de operación
+          </p>
+          <Lead className="text-[1.25rem]">
+            Con eso busca el movimiento en MercadoPago. La foto sola nunca confirma: tiene que
+            estar la plata.
+          </Lead>
+          <Lead className="text-[1.25rem]">Si nada coincide, lo revisa el club.</Lead>
+        </div>
+
+        <div className="flex flex-col gap-4">
+          <Panel className="h-[8.6rem] px-6 py-5">
+            <p className="text-fog pb-3 text-[1.1rem]">MercadoPago del club · entradas</p>
+            <ul>
+              {beats > 1 && (
+                <Movement who="Ana" data={`Operación ${OPERATION}`} match={confirmed} />
+              )}
+            </ul>
+          </Panel>
+          <DepositCard
+            who="Nico"
+            court="Cancha 2"
+            proof="Es la misma operación"
+            confirmed={confirmed}
+          />
         </div>
       </div>
     </div>
@@ -366,7 +458,7 @@ function Duel({ winner }: { winner: Player | null }) {
   );
 }
 
-const STEP_BEATS: Record<number, number[]> = { 3: RECONCILE_BEATS, 4: [900] };
+const STEP_BEATS: Record<number, number[]> = { 2: ARRIVAL_BEATS, 3: RECEIPT_BEATS, 4: [900] };
 
 /** Act 3, iteration 1: the booking with its seña, one state at a time. */
 export function ActBooking({ step, winner }: { step: number; winner: Player | null }) {
@@ -390,7 +482,7 @@ export function ActBooking({ step, winner }: { step: number; winner: Player | nu
   if (step === 5) return <Duel winner={winner} />;
 
   let stage: BookingStage = "pending";
-  if (step === 3 && beats === RECONCILE_BEATS.length) stage = "confirmed";
+  if ((step === 2 || step === 3) && beats === STEP_BEATS[step].length) stage = "confirmed";
   if (step === 4 && beats > 0) stage = "free";
 
   return (
@@ -398,8 +490,8 @@ export function ActBooking({ step, winner }: { step: number; winner: Player | nu
       <StateLine stage={stage} returning={step === 4} />
       <div className="flex min-h-0 flex-1 flex-col justify-center">
         {step === 1 && <Hold />}
-        {step === 2 && <Cents />}
-        {step === 3 && <Reconcile beats={beats} />}
+        {step === 2 && <Arrival beats={beats} />}
+        {step === 3 && <Receipt beats={beats} />}
         {step === 4 && <Expired beats={beats} />}
       </div>
     </div>
