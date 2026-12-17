@@ -8,7 +8,7 @@ const STAGES: { id: BookingStage; label: string; active: string }[] = [
   { id: "confirmed", label: "Confirmada", active: "bg-turf text-ink" },
 ];
 
-const MOVES = ["el jugador confirma", "llega la seña exacta"];
+const MOVES = ["el jugador confirma", "llega la seña"];
 
 /** The booking's life, always in the same place while iteration 1 is told. */
 export function StateLine({
