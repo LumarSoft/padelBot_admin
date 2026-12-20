@@ -5,6 +5,7 @@ import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BarChart3,
+  BookOpenText,
   Boxes,
   CalendarDays,
   History,
@@ -56,6 +57,7 @@ const GTP_NAV: NavItem[] = [
 
 /** The guided presentation: the sales demo's owner only (see `features/recorrido`). */
 const TOUR_ITEM: NavItem = { href: "/recorrido", label: "Recorrido", icon: Presentation };
+const ANNEX_ITEM: NavItem = { href: "/anexo", label: "Anexo visual", icon: BookOpenText };
 
 const ADMIN_NAV: NavItem[] = [
   { href: "/panel/reportes", label: "Reportes", icon: BarChart3 },
@@ -262,6 +264,7 @@ export function DashboardNav({
       <SectionLabel collapsed={collapsed}>GTP</SectionLabel>
       {GTP_NAV.map(link)}
       {showTour && link(TOUR_ITEM)}
+      {showTour && link(ANNEX_ITEM)}
     </nav>
   );
 }
