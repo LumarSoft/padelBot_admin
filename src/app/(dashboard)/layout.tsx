@@ -12,6 +12,7 @@ import { ForcePasswordChangeDialog } from "@/features/auth/components/force-pass
 import { AppSidebar } from "@/features/dashboard/components/app-sidebar";
 import { MobileNav } from "@/features/dashboard/components/mobile-nav";
 import { ConnectionStatus } from "@/features/dashboard/components/connection-status";
+import { NewYearGreeting } from "@/features/dashboard/components/new-year-greeting";
 import { SIDEBAR_COLLAPSED, SIDEBAR_COOKIE } from "@/features/dashboard/lib/sidebar-cookie";
 import { SubscriptionBanner } from "@/features/dashboard/components/subscription-banner";
 import { AiCreditsBanner } from "@/features/plan/components/ai-credits-banner";
@@ -41,7 +42,7 @@ export default async function DashboardLayout({
       <TourOverlay />
 
       {/* Temporary-password gate: blocks the panel until the user picks their own. */}
-      {user.mustChangePassword && <ForcePasswordChangeDialog />}
+      {user.mustChangePassword ? <ForcePasswordChangeDialog /> : <NewYearGreeting />}
 
       {/* Ambient brand glow the glass surfaces blur against. */}
       <div aria-hidden className="ambient-bg" />
